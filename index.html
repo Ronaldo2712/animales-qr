@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>15 QR Educativos de Animales</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="icon" href="data:,">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
@@ -12,7 +13,6 @@
       --card: #ffffff;
       --primary: #1b6b46;
       --primary-hover: #145235;
-      --secondary: #2563eb;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
@@ -50,6 +50,7 @@
       transition: transform 0.1s, background 0.2s;
     }
     .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.65; cursor: wait; }
     .btn-zip { background: #fbbf24; color: #1e293b; width: 100%; max-width: 320px; }
     .btn-zip:hover { background: #f59e0b; }
     .btn-download { background: var(--primary); color: white; width: 100%; }
@@ -108,11 +109,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      min-height: 250px;
+      width: 100%;
+      max-width: 250px;
     }
-    .qr-wrapper img, .qr-wrapper canvas {
+    .qr-wrapper canvas {
       width: 220px !important;
       height: 220px !important;
       display: block;
+      image-rendering: pixelated;
     }
     .char-count { font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
     .preview-text {
@@ -151,7 +156,7 @@
 <main class="grid" id="gridAnimales"></main>
 
 <footer>
-  Los códigos QR se generan en alta resolución (900×900 px) con margen blanco incluido para impresión nítida.
+  Los códigos QR se generan en alta resolución con margen blanco incluido para impresión nítida.
 </footer>
 
 <script>
@@ -997,6 +1002,40 @@ Es carnívora, come carne:
   }
 ];
 
+function construirQRCanvas(texto, tamanoPx = 960, margenPx = 60) {
+  const qr = qrcode(0, "L");
+  qr.addData(texto, "Byte");
+  qr.make();
+
+  const total = tamanoPx + margenPx * 2;
+  const canvas = document.createElement("canvas");
+  canvas.width = total;
+  canvas.height = total;
+
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, total, total);
+
+  const count = qr.getModuleCount();
+  const cellSize = tamanoPx / count;
+
+  ctx.fillStyle = "#000000";
+  for (let row = 0; row < count; row++) {
+    for (let col = 0; col < count; col++) {
+      if (qr.isDark(row, col)) {
+        const x = Math.floor(margenPx + col * cellSize);
+        const y = Math.floor(margenPx + row * cellSize);
+        const w = Math.ceil(cellSize);
+        const h = Math.ceil(cellSize);
+        ctx.fillRect(x, y, w, h);
+      }
+    }
+  }
+  return canvas;
+}
+
+const canvasCache = {};
+
 function renderizarTarjetas() {
   const grid = document.getElementById("gridAnimales");
   grid.innerHTML = "";
@@ -1018,44 +1057,21 @@ function renderizarTarjetas() {
 
     grid.appendChild(card);
 
-    new QRCode(document.getElementById(`qr-box-${animal.id}`), {
-      text: animal.texto,
-      width: 900,
-      height: 900,
-      colorDark: "#000000",
-      colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.L
-    });
+    const canvasAlta = construirQRCanvas(animal.texto, 960, 60);
+    canvasCache[animal.id] = canvasAlta;
+
+    const canvasVista = document.createElement("canvas");
+    canvasVista.width = 220;
+    canvasVista.height = 220;
+    const ctxVista = canvasVista.getContext("2d");
+    ctxVista.drawImage(canvasAlta, 0, 0, 220, 220);
+
+    document.getElementById(`qr-box-${animal.id}`).appendChild(canvasVista);
   });
 }
 
-function crearCanvasConMargen(id) {
-  const contenedor = document.getElementById(`qr-box-${id}`);
-  const canvasOriginal = contenedor.querySelector("canvas");
-  const imgOriginal = contenedor.querySelector("img");
-
-  const margen = 60;
-  const tamanoQR = 900;
-  const tamanoTotal = tamanoQR + margen * 2;
-
-  const canvasFinal = document.createElement("canvas");
-  canvasFinal.width = tamanoTotal;
-  canvasFinal.height = tamanoTotal;
-
-  const ctx = canvasFinal.getContext("2d");
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, tamanoTotal, tamanoTotal);
-
-  if (canvasOriginal) {
-    ctx.drawImage(canvasOriginal, margen, margen, tamanoQR, tamanoQR);
-  } else if (imgOriginal) {
-    ctx.drawImage(imgOriginal, margen, margen, tamanoQR, tamanoQR);
-  }
-  return canvasFinal;
-}
-
 function descargarQR(id, nombreArchivo) {
-  const canvasFinal = crearCanvasConMargen(id);
+  const canvasFinal = canvasCache[id] || construirQRCanvas(animales.find(a => a.id === id).texto, 960, 60);
   const enlace = document.createElement("a");
   enlace.download = nombreArchivo;
   enlace.href = canvasFinal.toDataURL("image/png");
@@ -1075,7 +1091,7 @@ async function descargarTodosZIP() {
     const carpeta = zip.folder("15-QR-Animales");
 
     for (const animal of animales) {
-      const canvasFinal = crearCanvasConMargen(animal.id);
+      const canvasFinal = canvasCache[animal.id] || construirQRCanvas(animal.texto, 960, 60);
       const dataUrl = canvasFinal.toDataURL("image/png");
       const base64Data = dataUrl.split(",")[1];
       carpeta.file(animal.archivo, base64Data, { base64: true });
