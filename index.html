@@ -1,1102 +1,362 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
 <head>
   <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>15 QR Educativos de Animales</title>
   <link rel="icon" href="data:,">
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
-    :root {
-      --bg: #f3f6f4;
-      --card: #ffffff;
-      --primary: #1b6b46;
-      --primary-hover: #145235;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
-    header {
-      background: linear-gradient(135deg, #145235, #1e7e52);
-      color: white;
-      padding: 24px 16px;
-      text-align: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-    header h1 { font-size: 1.5rem; margin-bottom: 6px; }
-    header p { font-size: 0.92rem; opacity: 0.92; max-width: 600px; margin: 0 auto 16px; }
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.1s, background 0.2s;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.65; cursor: wait; }
-    .btn-zip { background: #fbbf24; color: #1e293b; width: 100%; max-width: 320px; }
-    .btn-zip:hover { background: #f59e0b; }
-    .btn-download { background: var(--primary); color: white; width: 100%; }
-    .btn-download:hover { background: var(--primary-hover); }
-    .btn-text { background: #f1f5f9; color: var(--text); width: 100%; margin-top: 8px; font-size: 0.85rem; padding: 9px; }
-    .search-box {
-      max-width: 1100px;
-      margin: 18px auto 0;
-      padding: 0 16px;
-    }
-    .search-box input {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 1rem;
-      outline: none;
-      background: white;
-    }
-    .search-box input:focus { border-color: var(--primary); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
-      max-width: 1100px;
-      margin: 18px auto 0;
-      padding: 0 16px;
-    }
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-    .badge {
-      background: #dcfce7;
-      color: #166534;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .card h2 { font-size: 1.2rem; margin-bottom: 12px; }
-    .qr-wrapper {
-      background: white;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 250px;
-      width: 100%;
-      max-width: 250px;
-    }
-    .qr-wrapper canvas {
-      width: 220px !important;
-      height: 220px !important;
-      display: block;
-      image-rendering: pixelated;
-    }
-    .char-count { font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
-    .preview-text {
-      display: none;
-      text-align: left;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.84rem;
-      line-height: 1.45;
-      white-space: pre-wrap;
-      max-height: 240px;
-      overflow-y: auto;
-      margin-top: 10px;
-      width: 100%;
-    }
-    .preview-text.open { display: block; }
-    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 32px; padding: 0 16px; }
+    :root { --bg:#f3f6f4; --card:#fff; --primary:#1b6b46; --primary-hover:#145235; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    body { background:var(--bg); color:var(--text); padding-bottom:40px; line-height:1.5; }
+    header { background:linear-gradient(135deg,#145235,#1e7e52); color:#fff; padding:24px 16px; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,.1); }
+    header h1 { font-size:1.5rem; margin-bottom:6px; }
+    header p { font-size:.92rem; opacity:.92; max-width:600px; margin:0 auto 16px; }
+    .top-actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:600px; margin:0 auto; }
+    .btn { border:none; border-radius:10px; padding:12px 18px; font-size:.95rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:transform .1s, background .2s; text-decoration:none; }
+    .btn:active { transform:scale(.98); }
+    .btn:disabled { opacity:.65; cursor:wait; }
+    .btn-zip { background:#fbbf24; color:#1e293b; width:100%; max-width:320px; }
+    .btn-zip:hover { background:#f59e0b; }
+    .btn-download { background:var(--primary); color:#fff; width:100%; }
+    .btn-download:hover { background:var(--primary-hover); }
+    .config { max-width:1100px; margin:18px auto 0; padding:0 16px; }
+    .config label { display:block; font-size:.85rem; color:var(--muted); margin-bottom:4px; }
+    .config .fila { display:flex; gap:8px; flex-wrap:wrap; }
+    .config input { flex:1; min-width:220px; padding:11px 14px; border-radius:10px; border:1px solid var(--border); font-size:.95rem; background:#fff; }
+    .config .btn { background:var(--primary); color:#fff; padding:11px 16px; }
+    .aviso { max-width:1100px; margin:12px auto 0; padding:10px 16px; background:#fef3c7; border-radius:10px; color:#92400e; font-size:.88rem; display:none; }
+    .search-box { max-width:1100px; margin:14px auto 0; padding:0 16px; }
+    .search-box input { width:100%; padding:12px 16px; border-radius:10px; border:1px solid var(--border); font-size:1rem; outline:none; background:#fff; }
+    .search-box input:focus { border-color:var(--primary); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:18px; max-width:1100px; margin:18px auto 0; padding:0 16px; }
+    .card { background:var(--card); border-radius:16px; padding:18px; box-shadow:0 2px 8px rgba(0,0,0,.05); border:1px solid var(--border); display:flex; flex-direction:column; align-items:center; text-align:center; }
+    .badge { background:#dcfce7; color:#166534; font-size:.78rem; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:8px; }
+    .card h2 { font-size:1.15rem; margin-bottom:12px; }
+    .qr-wrapper { background:#fff; padding:10px; border-radius:12px; border:1px solid var(--border); margin-bottom:10px; display:flex; align-items:center; justify-content:center; width:100%; max-width:240px; }
+    .qr-wrapper canvas { width:100%; height:auto; display:block; image-rendering:pixelated; }
+    .url { font-size:.72rem; color:var(--muted); word-break:break-all; margin-bottom:10px; }
+    .url a { color:var(--primary); }
+    footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:32px; padding:0 16px; }
+
+    /* Vista de la ficha del animal */
+    #vistaAnimal { display:none; }
+    #vistaAnimal header { padding:28px 16px; }
+    #vistaAnimal header .emoji { font-size:3.2rem; display:block; margin-bottom:6px; }
+    #vistaAnimal header h1 { font-size:1.6rem; margin:0; }
+    #fichaContenido { max-width:720px; margin:18px auto 0; padding:0 14px; }
+    #fichaContenido section { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:14px; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+    #fichaContenido h2 { font-size:1.05rem; color:var(--primary); margin-bottom:8px; }
+    #fichaContenido p { margin-bottom:6px; }
+    #fichaContenido ul { padding-left:20px; }
+    #fichaContenido li { margin-bottom:5px; }
+    #fichaNav { display:flex; gap:10px; justify-content:space-between; max-width:720px; margin:18px auto 0; padding:0 14px; }
+    #fichaNav a { flex:1; text-align:center; background:var(--primary); color:#fff; text-decoration:none; padding:12px; border-radius:10px; font-weight:600; font-size:.92rem; }
+    #fichaNav a.vacio { visibility:hidden; }
+    .error { text-align:center; padding:60px 16px; color:var(--muted); }
   </style>
 </head>
 <body>
 
-<header>
-  <h1>🐾 Códigos QR de los 15 Animales</h1>
-  <p>Cada código QR contiene la información completa del animal y funciona sin internet al escanearse.</p>
-  <div class="top-actions">
-    <button class="btn btn-zip" id="btnZip" onclick="descargarTodosZIP()">📦 Descargar los 15 QR juntos (.ZIP)</button>
-  </div>
-</header>
-
-<div class="search-box">
-  <input type="text" id="buscador" placeholder="🔍 Buscar animal (ej. Ballena, Águila, Perro...)" oninput="filtrarAnimales()">
+<!-- ===================== VISTA 1: FICHA DEL ANIMAL (se abre al escanear) ===================== -->
+<div id="vistaAnimal">
+  <header id="fichaCabecera"></header>
+  <main id="fichaContenido"></main>
+  <nav id="fichaNav"></nav>
 </div>
 
-<main class="grid" id="gridAnimales"></main>
+<!-- ===================== VISTA 2: GENERADOR DE QR ===================== -->
+<div id="vistaGenerador">
+  <header>
+    <h1>🐾 Códigos QR de los 15 Animales</h1>
+    <p>Cada QR abre la ficha completa del animal en el celular. Es corto, por eso se escanea fácil.</p>
+    <div class="top-actions">
+      <button class="btn btn-zip" id="btnZip" onclick="descargarTodosZIP()">📦 Descargar los 15 QR juntos (.ZIP)</button>
+    </div>
+  </header>
 
-<footer>
-  Los códigos QR se generan en alta resolución con margen blanco incluido para impresión nítida.
-</footer>
+  <div class="config">
+    <label for="baseUrl">Dirección donde está publicada esta página (GitHub Pages)</label>
+    <div class="fila">
+      <input type="text" id="baseUrl" placeholder="https://TU-USUARIO.github.io/TU-REPOSITORIO/">
+      <button class="btn" onclick="renderizarTarjetas()">Actualizar QR</button>
+    </div>
+  </div>
+  <div class="aviso" id="aviso"></div>
+
+  <div class="search-box">
+    <input type="text" id="buscador" placeholder="🔍 Buscar animal (ej. Ballena, Águila, Perro...)" oninput="filtrarAnimales()">
+  </div>
+
+  <main class="grid" id="gridAnimales"></main>
+
+  <footer>Los QR se generan con margen blanco incluido para imprimir nítido.</footer>
+</div>
 
 <script>
-const animales = [
+/* ===================== DATOS DE LOS ANIMALES (editar aquí los textos) ===================== */
+const ANIMALES = [
   {
-    id: "01",
-    nombre: "EL CABALLO",
-    emoji: "🐴",
-    archivo: "01-El-Caballo.png",
-    texto: `EL CABALLO
-
-1. Tamano y cuanto mide
-- Mide de 1.40 metros a 1.80 metros de alto, desde el piso hasta su lomo
-- Pesa de 400 a 800 kilos, como 5 o 6 personas juntas
-- Vive de 25 a 30 anos
-
-2. De que se alimenta?
-Es herbivoro, solo come plantas:
-- Pasto y hierba
-- Heno (pasto seco)
-- Zanahoria y manzana, que le encantan
-- Avena y maiz
-Toma mucha agua, como 30 litros al dia.
-
-3. Donde es su habitat?
-- Antes vivia libre en las pampas, montes y praderas de todo el mundo
-- Ahora casi todos viven en chacras, establos y campos con las personas
-- Le gusta el lugar abierto, con pasto y espacio para correr
-
-4. Como es su reproduccion?
-- La mama se llama yegua y el papa caballo o semental
-- La yegua esta embarazada 11 meses, casi un ano
-- Solo tiene 1 potrillo por vez
-- El potrillo al nacer ya puede pararse a la hora y caminar
-- A los 6 meses ya deja de tomar leche de su mama
-
-5. Como es su evolucion?
-- Hace millones de anos el caballo era chiquitito, como un perrito, y tenia dedos en vez de cascos
-- Con el tiempo se hizo mas grande, sus patas se hicieron largas para correr rapido y huir de los animales que lo querian comer
-- Ahora tiene un solo casco grande en cada pata, por eso corre tan rapido
-
-6. Sus caracteristicas
-- Tiene 4 patas largas y fuertes
-- Tiene crin, que es el pelo largo de su cuello, y cola larga
-- Tiene orejas que se mueven para escuchar todo
-- Tiene muy buena memoria, se acuerda de las personas y los lugares
-- Es muy noble, le gusta estar con otros caballos, no le gusta estar solo
-- Duerme parado, puedes creerlo? Y solo duerme echado cuando se siente seguro
-
-7. Dato curioso
-- El caballo puede correr hasta 70 km por hora
-- Cuando mueve sus orejas, te esta diciendo como se siente, si esta feliz o molesto
-- Es uno de los animales que mas ayuda al ser humano, desde hace 5,000 anos nos lleva, nos ayuda en la chacra y en la guerra de antes`
+    "id": "01",
+    "nombre": "EL CABALLO",
+    "emoji": "🐴",
+    "archivo": "01-El-Caballo.png",
+    "texto": "EL CABALLO\n\n1. Tamano y cuanto mide\n- Mide de 1.40 metros a 1.80 metros de alto, desde el piso hasta su lomo\n- Pesa de 400 a 800 kilos, como 5 o 6 personas juntas\n- Vive de 25 a 30 anos\n\n2. De que se alimenta?\nEs herbivoro, solo come plantas:\n- Pasto y hierba\n- Heno (pasto seco)\n- Zanahoria y manzana, que le encantan\n- Avena y maiz\nToma mucha agua, como 30 litros al dia.\n\n3. Donde es su habitat?\n- Antes vivia libre en las pampas, montes y praderas de todo el mundo\n- Ahora casi todos viven en chacras, establos y campos con las personas\n- Le gusta el lugar abierto, con pasto y espacio para correr\n\n4. Como es su reproduccion?\n- La mama se llama yegua y el papa caballo o semental\n- La yegua esta embarazada 11 meses, casi un ano\n- Solo tiene 1 potrillo por vez\n- El potrillo al nacer ya puede pararse a la hora y caminar\n- A los 6 meses ya deja de tomar leche de su mama\n\n5. Como es su evolucion?\n- Hace millones de anos el caballo era chiquitito, como un perrito, y tenia dedos en vez de cascos\n- Con el tiempo se hizo mas grande, sus patas se hicieron largas para correr rapido y huir de los animales que lo querian comer\n- Ahora tiene un solo casco grande en cada pata, por eso corre tan rapido\n\n6. Sus caracteristicas\n- Tiene 4 patas largas y fuertes\n- Tiene crin, que es el pelo largo de su cuello, y cola larga\n- Tiene orejas que se mueven para escuchar todo\n- Tiene muy buena memoria, se acuerda de las personas y los lugares\n- Es muy noble, le gusta estar con otros caballos, no le gusta estar solo\n- Duerme parado, puedes creerlo? Y solo duerme echado cuando se siente seguro\n\n7. Dato curioso\n- El caballo puede correr hasta 70 km por hora\n- Cuando mueve sus orejas, te esta diciendo como se siente, si esta feliz o molesto\n- Es uno de los animales que mas ayuda al ser humano, desde hace 5,000 anos nos lleva, nos ayuda en la chacra y en la guerra de antes"
   },
   {
-    id: "02",
-    nombre: "LA BALLENA",
-    emoji: "🐋",
-    archivo: "02-La-Ballena.png",
-    texto: `LA BALLENA
-
-1. Tamano y cuanto mide
-- Es el animal mas grande del mundo, mas grande que cualquier dinosaurio
-- La ballena azul mide de 25 a 30 metros, como 3 buses juntos
-- Pesa de 100,000 a 200,000 kilos, como 30 elefantes juntos
-- Vive de 70 a 90 anos, algunas viven mas de 100 anos
-
-2. De que se alimenta?
-Depende de la ballena, pero la ballena azul, la mas grande, come animalitos bien chiquititos:
-- Come krill, que son como camaroncitos chiquitos, rosados
-- Come hasta 4,000 kilos de krill al dia, un monton!
-- Otras ballenas comen pescados, calamares y pulpos
-- No tiene dientes grandes, tiene unas barbas en su boca que le sirven para colar el agua y quedarse con la comida
-
-3. Donde es su habitat?
-- Vive en todos los oceanos del mundo, en el mar
-- Le gusta el agua fria, pero viaja a agua calientita para tener a sus bebes
-- En Peru, las ballenas pasan por Piura y Tumbes, por eso la gente va a verlas
-
-4. Como es su reproduccion?
-- La mama esta embarazada de 10 a 12 meses
-- Tiene solo 1 ballenato por vez
-- El ballenato nace en el agua, y su mama lo empuja para que suba a respirar
-- El bebe toma leche de su mama por 6 meses a 1 ano
-- El bebe nace ya grande, mide como 7 metros, como un carro!
-
-5. Como es su evolucion?
-- Esto es lo mas loco: La ballena antes caminaba en la tierra!
-- Hace millones de anos, era un animal con 4 patas que vivia en la orilla del mar
-- Poco a poco se fue metiendo mas y mas al agua, sus patas se hicieron aletas y su cuerpo se hizo grande para nadar
-- Por eso la ballena todavia respira aire como nosotros, no respira bajo el agua como los peces
-
-6. Sus caracteristicas
-- No es un pez, es un mamifero, como nosotros
-- Respira por un huequito que tiene arriba de su cabeza, que se llama espiraculo, y cuando bota el aire sale un chorro de agua, como una fuente!
-- Tiene la piel lisa y gruesa
-- Tiene una aleta en su cola bien fuerte para nadar
-- Se comunica cantando, su canto se escucha a miles de kilometros en el mar
-- Duerme con la mitad de su cerebro despierto, para no olvidarse de subir a respirar
-
-7. Dato curioso
-- El corazon de la ballena azul es del tamano de un carro chiquito
-- Su lengua pesa como un elefante
-- Su canto es el sonido mas fuerte de todos los animales, se escucha desde muy, muy lejos
-- La ballena es bien buena, ayuda a otros animales y nunca ataca a las personas`
+    "id": "02",
+    "nombre": "LA BALLENA",
+    "emoji": "🐋",
+    "archivo": "02-La-Ballena.png",
+    "texto": "LA BALLENA\n\n1. Tamano y cuanto mide\n- Es el animal mas grande del mundo, mas grande que cualquier dinosaurio\n- La ballena azul mide de 25 a 30 metros, como 3 buses juntos\n- Pesa de 100,000 a 200,000 kilos, como 30 elefantes juntos\n- Vive de 70 a 90 anos, algunas viven mas de 100 anos\n\n2. De que se alimenta?\nDepende de la ballena, pero la ballena azul, la mas grande, come animalitos bien chiquititos:\n- Come krill, que son como camaroncitos chiquitos, rosados\n- Come hasta 4,000 kilos de krill al dia, un monton!\n- Otras ballenas comen pescados, calamares y pulpos\n- No tiene dientes grandes, tiene unas barbas en su boca que le sirven para colar el agua y quedarse con la comida\n\n3. Donde es su habitat?\n- Vive en todos los oceanos del mundo, en el mar\n- Le gusta el agua fria, pero viaja a agua calientita para tener a sus bebes\n- En Peru, las ballenas pasan por Piura y Tumbes, por eso la gente va a verlas\n\n4. Como es su reproduccion?\n- La mama esta embarazada de 10 a 12 meses\n- Tiene solo 1 ballenato por vez\n- El ballenato nace en el agua, y su mama lo empuja para que suba a respirar\n- El bebe toma leche de su mama por 6 meses a 1 ano\n- El bebe nace ya grande, mide como 7 metros, como un carro!\n\n5. Como es su evolucion?\n- Esto es lo mas loco: La ballena antes caminaba en la tierra!\n- Hace millones de anos, era un animal con 4 patas que vivia en la orilla del mar\n- Poco a poco se fue metiendo mas y mas al agua, sus patas se hicieron aletas y su cuerpo se hizo grande para nadar\n- Por eso la ballena todavia respira aire como nosotros, no respira bajo el agua como los peces\n\n6. Sus caracteristicas\n- No es un pez, es un mamifero, como nosotros\n- Respira por un huequito que tiene arriba de su cabeza, que se llama espiraculo, y cuando bota el aire sale un chorro de agua, como una fuente!\n- Tiene la piel lisa y gruesa\n- Tiene una aleta en su cola bien fuerte para nadar\n- Se comunica cantando, su canto se escucha a miles de kilometros en el mar\n- Duerme con la mitad de su cerebro despierto, para no olvidarse de subir a respirar\n\n7. Dato curioso\n- El corazon de la ballena azul es del tamano de un carro chiquito\n- Su lengua pesa como un elefante\n- Su canto es el sonido mas fuerte de todos los animales, se escucha desde muy, muy lejos\n- La ballena es bien buena, ayuda a otros animales y nunca ataca a las personas"
   },
   {
-    id: "03",
-    nombre: "LA JIRAFA",
-    emoji: "🦒",
-    archivo: "03-La-Jirafa.png",
-    texto: `LA JIRAFA
-
-1. Tamano y cuanto mide
-- Es el animal mas alto del mundo
-- Mide de 4.5 a 6 metros de alto, como un edificio de 2 pisos
-- Solo su cuello mide como 2 metros
-- Pesa de 800 a 1,200 kilos
-- Vive de 20 a 25 anos
-
-2. De que se alimenta?
-Es herbivoro, solo come plantas:
-- Le encantan las hojas de acacia, que son los arboles altos que otros animales no alcanzan
-- Come hojas, flores y frutitas de los arboles
-- Come hasta 30 kilos de hojas al dia
-- Con su lengua larga, que mide 50 cm, saca las hojas sin pincharse con las espinas
-- Casi no toma agua, saca el agua de las hojas que come
-
-3. Donde es su habitat?
-- Vive en Africa, en las sabanas, que son pampas grandes con arboles altos y mucho pasto
-- Le gusta el lugar caliente, con espacio para caminar
-- Vive en grupo con otras jirafas, se llama manada
-
-4. Como es su reproduccion?
-- La mama esta embarazada de 15 meses, mas de un ano!
-- Tiene solo 1 jirafita por vez
-- La jirafita nace parada, se cae de casi 2 metros de alto al nacer, pero no le pasa nada
-- Al nacer ya mide 1.80 metros, como una persona alta
-- A la hora de nacer ya puede pararse y caminar
-- Toma leche de su mama por 1 ano
-
-5. Como es su evolucion?
-- Hace millones de anos, la jirafa tenia el cuello cortito, como un venado
-- Con el tiempo, las jirafas que tenian el cuello mas largo podian comer las hojas de arriba, que nadie mas alcanzaba
-- Asi, poco a poco, su cuello se fue haciendo mas y mas largo, hasta como lo vemos ahora
-- Sus patas tambien se hicieron largas para alcanzar lo alto
-
-6. Sus caracteristicas
-- Tiene manchas marrones en todo su cuerpo, y cada jirafa tiene manchas diferentes, como nuestras huellas
-- Tiene 2 cuernitos chiquitos en la cabeza, que se llaman osiconos
-- Tiene las patas bien largas, por eso corre hasta 60 km por hora
-- Tiene el corazon bien grande y fuerte, para subir la sangre hasta su cabeza tan alta
-- Duerme muy poquito, solo 30 minutos al dia, y a veces duerme parada
-- Es bien tranquila y curiosa, le gusta mirar todo
-
-7. Dato curioso
-- Su lengua es de color morado o azul, para que no se queme con el sol cuando saca las hojas
-- Cuando se pelea con otra jirafa, se pegan con el cuello, como si pelearan con cuellos, se llama "necking"!
-- Aunque tiene el cuello larguisimo, tiene solo 7 huesos en el cuello, igual que nosotros, solo que cada hueso es bien grande`
+    "id": "03",
+    "nombre": "LA JIRAFA",
+    "emoji": "🦒",
+    "archivo": "03-La-Jirafa.png",
+    "texto": "LA JIRAFA\n\n1. Tamano y cuanto mide\n- Es el animal mas alto del mundo\n- Mide de 4.5 a 6 metros de alto, como un edificio de 2 pisos\n- Solo su cuello mide como 2 metros\n- Pesa de 800 a 1,200 kilos\n- Vive de 20 a 25 anos\n\n2. De que se alimenta?\nEs herbivoro, solo come plantas:\n- Le encantan las hojas de acacia, que son los arboles altos que otros animales no alcanzan\n- Come hojas, flores y frutitas de los arboles\n- Come hasta 30 kilos de hojas al dia\n- Con su lengua larga, que mide 50 cm, saca las hojas sin pincharse con las espinas\n- Casi no toma agua, saca el agua de las hojas que come\n\n3. Donde es su habitat?\n- Vive en Africa, en las sabanas, que son pampas grandes con arboles altos y mucho pasto\n- Le gusta el lugar caliente, con espacio para caminar\n- Vive en grupo con otras jirafas, se llama manada\n\n4. Como es su reproduccion?\n- La mama esta embarazada de 15 meses, mas de un ano!\n- Tiene solo 1 jirafita por vez\n- La jirafita nace parada, se cae de casi 2 metros de alto al nacer, pero no le pasa nada\n- Al nacer ya mide 1.80 metros, como una persona alta\n- A la hora de nacer ya puede pararse y caminar\n- Toma leche de su mama por 1 ano\n\n5. Como es su evolucion?\n- Hace millones de anos, la jirafa tenia el cuello cortito, como un venado\n- Con el tiempo, las jirafas que tenian el cuello mas largo podian comer las hojas de arriba, que nadie mas alcanzaba\n- Asi, poco a poco, su cuello se fue haciendo mas y mas largo, hasta como lo vemos ahora\n- Sus patas tambien se hicieron largas para alcanzar lo alto\n\n6. Sus caracteristicas\n- Tiene manchas marrones en todo su cuerpo, y cada jirafa tiene manchas diferentes, como nuestras huellas\n- Tiene 2 cuernitos chiquitos en la cabeza, que se llaman osiconos\n- Tiene las patas bien largas, por eso corre hasta 60 km por hora\n- Tiene el corazon bien grande y fuerte, para subir la sangre hasta su cabeza tan alta\n- Duerme muy poquito, solo 30 minutos al dia, y a veces duerme parada\n- Es bien tranquila y curiosa, le gusta mirar todo\n\n7. Dato curioso\n- Su lengua es de color morado o azul, para que no se queme con el sol cuando saca las hojas\n- Cuando se pelea con otra jirafa, se pegan con el cuello, como si pelearan con cuellos, se llama \"necking\"!\n- Aunque tiene el cuello larguisimo, tiene solo 7 huesos en el cuello, igual que nosotros, solo que cada hueso es bien grande"
   },
   {
-    id: "04",
-    nombre: "EL ELEFANTE",
-    emoji: "🐘",
-    archivo: "04-El-Elefante.png",
-    texto: `EL ELEFANTE
-
-1. Tamano y cuanto mide
-- Es el animal mas grande que camina en la tierra
-- Mide de 2.5 a 4 metros de alto, como una casa chiquita
-- Pesa de 4,000 a 7,000 kilos, como 100 personas juntas
-- Vive de 60 a 70 anos, como una abuelita
-
-2. De que se alimenta?
-Es herbivoro, solo come plantas:
-- Come pasto, hojas, raices, frutas y corteza de arbol
-- Come hasta 200 kilos al dia, un monton!
-- Toma de 100 a 200 litros de agua al dia, como una tina llena
-- Le encanta el platano y la cana
-
-3. Donde es su habitat?
-- Vive en Africa y Asia, en la selva, sabanas y pampas
-- Le gusta el lugar con mucho pasto, arboles y agua, porque le encanta banarse
-- Vive en grupo con su familia, que se llama manada, y la jefa es la abuelita elefante
-
-4. Como es su reproduccion?
-- La mama esta embarazada de 22 meses, casi 2 anos! Es el embarazo mas largo de todos los animales
-- Tiene solo 1 elefantito por vez
-- El elefantito nace pesando 100 kilos, como una persona bien gordita
-- Toma leche de su mama por 2 anos
-- Toda la familia lo cuida, sus tias y hermanas lo protegen
-
-5. Como es su evolucion?
-- Hace millones de anos, el elefante era chiquito y vivia en el agua, como un hipopotamo chiquito
-- Con el tiempo se hizo mas grande, su nariz se hizo larga y se convirtio en su trompa
-- Sus dientes se hicieron grandes y se convirtieron en colmillos
-- Antes habia mamuts, que eran como elefantes con mucho pelo, pero ya no existen
-
-6. Sus caracteristicas
-- Tiene una trompa larga y fuerte, con ella agarra comida, toma agua, se bana, abraza y saluda
-- Tiene orejas grandes, como abanicos, para escuchar y para refrescarse del calor
-- Tiene colmillos blancos, que son sus dientes grandes
-- Tiene la piel gruesa y arrugadita, como de abuelito
-- Tiene muy buena memoria, se acuerda de todo, de donde hay agua y de quien lo trato bien o mal
-- Es bien inteligente, sabe usar palitos para rascarse y se reconoce en el espejo
-- Es bien carinoso, llora cuando esta triste y se pone feliz cuando ve a su familia
-
-7. Dato curioso
-- Con su trompa puede agarrar hasta una monedita chiquita, pero tambien puede tumbar un arbol
-- Se comunica con sonidos que nosotros no podemos escuchar, que viajan por el suelo
-- Cuando un elefante muere, toda su familia se pone triste y lo visita, como si lo recordara
-- Le tiene miedo a las abejas, aunque es tan grande, las abejas lo hacen correr!`
+    "id": "04",
+    "nombre": "EL ELEFANTE",
+    "emoji": "🐘",
+    "archivo": "04-El-Elefante.png",
+    "texto": "EL ELEFANTE\n\n1. Tamano y cuanto mide\n- Es el animal mas grande que camina en la tierra\n- Mide de 2.5 a 4 metros de alto, como una casa chiquita\n- Pesa de 4,000 a 7,000 kilos, como 100 personas juntas\n- Vive de 60 a 70 anos, como una abuelita\n\n2. De que se alimenta?\nEs herbivoro, solo come plantas:\n- Come pasto, hojas, raices, frutas y corteza de arbol\n- Come hasta 200 kilos al dia, un monton!\n- Toma de 100 a 200 litros de agua al dia, como una tina llena\n- Le encanta el platano y la cana\n\n3. Donde es su habitat?\n- Vive en Africa y Asia, en la selva, sabanas y pampas\n- Le gusta el lugar con mucho pasto, arboles y agua, porque le encanta banarse\n- Vive en grupo con su familia, que se llama manada, y la jefa es la abuelita elefante\n\n4. Como es su reproduccion?\n- La mama esta embarazada de 22 meses, casi 2 anos! Es el embarazo mas largo de todos los animales\n- Tiene solo 1 elefantito por vez\n- El elefantito nace pesando 100 kilos, como una persona bien gordita\n- Toma leche de su mama por 2 anos\n- Toda la familia lo cuida, sus tias y hermanas lo protegen\n\n5. Como es su evolucion?\n- Hace millones de anos, el elefante era chiquito y vivia en el agua, como un hipopotamo chiquito\n- Con el tiempo se hizo mas grande, su nariz se hizo larga y se convirtio en su trompa\n- Sus dientes se hicieron grandes y se convirtieron en colmillos\n- Antes habia mamuts, que eran como elefantes con mucho pelo, pero ya no existen\n\n6. Sus caracteristicas\n- Tiene una trompa larga y fuerte, con ella agarra comida, toma agua, se bana, abraza y saluda\n- Tiene orejas grandes, como abanicos, para escuchar y para refrescarse del calor\n- Tiene colmillos blancos, que son sus dientes grandes\n- Tiene la piel gruesa y arrugadita, como de abuelito\n- Tiene muy buena memoria, se acuerda de todo, de donde hay agua y de quien lo trato bien o mal\n- Es bien inteligente, sabe usar palitos para rascarse y se reconoce en el espejo\n- Es bien carinoso, llora cuando esta triste y se pone feliz cuando ve a su familia\n\n7. Dato curioso\n- Con su trompa puede agarrar hasta una monedita chiquita, pero tambien puede tumbar un arbol\n- Se comunica con sonidos que nosotros no podemos escuchar, que viajan por el suelo\n- Cuando un elefante muere, toda su familia se pone triste y lo visita, como si lo recordara\n- Le tiene miedo a las abejas, aunque es tan grande, las abejas lo hacen correr!"
   },
   {
-    id: "05",
-    nombre: "LA SERPIENTE",
-    emoji: "🐍",
-    archivo: "05-La-Serpiente.png",
-    texto: `LA SERPIENTE
-
-1. Tamano y cuanto mide
-- Hay chiquitas y bien grandes
-- La mas chiquita mide solo 10 cm, como tu dedo
-- La mas grande, la anaconda, mide hasta 9 metros, como un bus largo
-- Pesa de 1 kilo a 250 kilos, depende de cual sea
-- Vive de 10 a 30 anos, algunas viven mas
-
-2. De que se alimenta?
-Es carnivora, solo come carne:
-- Come ratones, ranas, pajaros, huevos, peces y conejos
-- Las grandes comen venados y hasta caimanes chiquitos
-- No mastica, se traga su comida entera
-- Puede pasar semanas o meses sin comer, despues de comer bien
-- Su mandibula se abre bien grande para tragar animales mas gordos que ella
-
-3. Donde es su habitat?
-- Vive en casi todo el mundo, menos donde hace mucho frio como en la Antartida
-- Vive en la selva, en el desierto, en el campo, en el agua y hasta en tu jardin
-- En Peru hay hartas en la selva
-- Le gusta el lugar caliente, con escondites, piedras, arboles y agua
-
-4. Como es su reproduccion?
-- La mayoria pone huevos, de 5 a 30 huevitos
-- Los deja en un lugar calientito y se va, no los cuida mucho
-- Otras, como la anaconda, tienen a sus bebes vivos, no ponen huevos
-- Las bebes nacen ya solas, y desde chiquitas ya saben cazar
-- No toman leche de su mama como nosotros
-
-5. Como es su evolucion?
-- Hace millones de anos, la serpiente tenia patas, como un lagarto
-- Con el tiempo, dejo de usar sus patas porque se arrastraba mejor por lugares chiquitos
-- Sus patas desaparecieron y su cuerpo se hizo largo y flexible
-- Por eso ahora algunas serpientes todavia tienen huesitos chiquitos adentro, donde antes tenian patas
-
-6. Sus caracteristicas
-- No tiene patas, se arrastra con su pancita y sus musculos
-- Tiene la piel con escamas, y cambia su piel cuando le queda chiquita, como cuando cambias de ropa
-- No tiene parpados, por eso siempre parece que esta mirando, duerme con los ojos abiertos
-- Saca su lengua para oler, con la lengua huele el aire
-- No escucha como nosotros, siente las vibraciones del suelo con su cuerpo
-- Algunas tienen veneno para cazar, otras aprietan fuerte a su comida, como la boa
-- Es bien tranquila, solo muerde si se asusta o tiene hambre
-
-7. Dato curioso
-- Puede abrir su boca hasta 150 grados, bien grande, para tragar cosas enormes
-- La serpiente mas venenosa del mundo es la taipan, pero vive lejos, en Australia
-- No es mala, nos ayuda a comer los ratones que se comen nuestras comidas
-- Su corazon puede moverse dentro de su cuerpo cuando se traga algo grande, para que no se aplaste`
+    "id": "05",
+    "nombre": "LA SERPIENTE",
+    "emoji": "🐍",
+    "archivo": "05-La-Serpiente.png",
+    "texto": "LA SERPIENTE\n\n1. Tamano y cuanto mide\n- Hay chiquitas y bien grandes\n- La mas chiquita mide solo 10 cm, como tu dedo\n- La mas grande, la anaconda, mide hasta 9 metros, como un bus largo\n- Pesa de 1 kilo a 250 kilos, depende de cual sea\n- Vive de 10 a 30 anos, algunas viven mas\n\n2. De que se alimenta?\nEs carnivora, solo come carne:\n- Come ratones, ranas, pajaros, huevos, peces y conejos\n- Las grandes comen venados y hasta caimanes chiquitos\n- No mastica, se traga su comida entera\n- Puede pasar semanas o meses sin comer, despues de comer bien\n- Su mandibula se abre bien grande para tragar animales mas gordos que ella\n\n3. Donde es su habitat?\n- Vive en casi todo el mundo, menos donde hace mucho frio como en la Antartida\n- Vive en la selva, en el desierto, en el campo, en el agua y hasta en tu jardin\n- En Peru hay hartas en la selva\n- Le gusta el lugar caliente, con escondites, piedras, arboles y agua\n\n4. Como es su reproduccion?\n- La mayoria pone huevos, de 5 a 30 huevitos\n- Los deja en un lugar calientito y se va, no los cuida mucho\n- Otras, como la anaconda, tienen a sus bebes vivos, no ponen huevos\n- Las bebes nacen ya solas, y desde chiquitas ya saben cazar\n- No toman leche de su mama como nosotros\n\n5. Como es su evolucion?\n- Hace millones de anos, la serpiente tenia patas, como un lagarto\n- Con el tiempo, dejo de usar sus patas porque se arrastraba mejor por lugares chiquitos\n- Sus patas desaparecieron y su cuerpo se hizo largo y flexible\n- Por eso ahora algunas serpientes todavia tienen huesitos chiquitos adentro, donde antes tenian patas\n\n6. Sus caracteristicas\n- No tiene patas, se arrastra con su pancita y sus musculos\n- Tiene la piel con escamas, y cambia su piel cuando le queda chiquita, como cuando cambias de ropa\n- No tiene parpados, por eso siempre parece que esta mirando, duerme con los ojos abiertos\n- Saca su lengua para oler, con la lengua huele el aire\n- No escucha como nosotros, siente las vibraciones del suelo con su cuerpo\n- Algunas tienen veneno para cazar, otras aprietan fuerte a su comida, como la boa\n- Es bien tranquila, solo muerde si se asusta o tiene hambre\n\n7. Dato curioso\n- Puede abrir su boca hasta 150 grados, bien grande, para tragar cosas enormes\n- La serpiente mas venenosa del mundo es la taipan, pero vive lejos, en Australia\n- No es mala, nos ayuda a comer los ratones que se comen nuestras comidas\n- Su corazon puede moverse dentro de su cuerpo cuando se traga algo grande, para que no se aplaste"
   },
   {
-    id: "06",
-    nombre: "EL MURCIÉLAGO",
-    emoji: "🦇",
-    archivo: "06-El-Murcielago.png",
-    texto: `EL MURCIELAGO
-
-1. Tamano y cuanto mide
-- Es el unico mamifero que puede volar de verdad
-- El mas chiquito mide solo 3 cm, como una moneda
-- El mas grande, el zorro volador, mide hasta 1.5 metros con sus alas abiertas
-- Pesa de 2 gramos a 1 kilo, depende de cual sea
-- Vive de 10 a 30 anos, algunos viven hasta 40 anos, un monton para ser tan chiquito!
-
-2. De que se alimenta?
-Depende del murcielago:
-- La mayoria come insectos, como zancudos, polillas y moscas, come hasta 1,000 en una noche
-- Otros comen frutas, como platano, mango y guayaba
-- Otros toman nectar de flores, como los colibries
-- Solo 3 tipos toman sangre de animalitos, y son bien poquitos, viven en America
-
-3. Donde es su habitat?
-- Vive en todo el mundo, menos donde hace mucho frio
-- Vive en cuevas, arboles huecos, casas viejas, techos y debajo de puentes
-- Le gusta el lugar oscuro y tranquilo para dormir de dia
-- En Peru hay hartos murcielagos en la selva y en la costa
-
-4. Como es su reproduccion?
-- La mama esta embarazada de 2 a 6 meses
-- Tiene solo 1 bebe por vez, a veces 2
-- El bebe nace sin pelo y con los ojos cerrados
-- La mama lo lleva pegado a su pancita cuando vuela
-- Toma leche de su mama por 1 o 2 meses, hasta que aprende a volar
-- La mama conoce a su bebe por su olor y su llanto, entre miles de bebes
-
-5. Como es su evolucion?
-- Hace millones de anos, el murcielago era como un ratoncito que saltaba de arbol en arbol
-- Poco a poco, sus brazos se hicieron largos y entre sus dedos le salio una piel, como una capa
-- Esa piel se convirtio en sus alas
-- Asi aprendio a volar, y se hizo el unico animal con pelo que vuela
-
-6. Sus caracteristicas
-- Tiene alas, pero no son como las de los pajaros, son sus brazos con piel
-- Duerme colgado de cabeza, con sus patitas agarradas del techo
-- De noche sale a volar, de dia duerme, por eso le dicen animal nocturno
-- Tiene ecolocalizacion, o sea, grita bien fuerte, un grito que nosotros no escuchamos, y ese grito rebota en las cosas y asi sabe donde esta todo, aunque este a oscuras
-- Tiene orejas bien grandes para escuchar ese rebote
-- Tiene muy buena memoria, se acuerda donde hay fruta y donde esta su casa
-- Es bien limpio, se bana lamiendose como los gatos
-
-7. Dato curioso
-- Un solo murcielago puede comer 1,000 zancudos en una noche, por eso nos ayuda a que no nos piquen tanto
-- Los murcielagos que comen fruta ayudan a sembrar arboles, porque cuando hacen popo, salen las semillitas y nacen plantitas nuevas
-- Sin los murcielagos, no tendriamos chocolate, porque ellos polinizan la flor del cacao
-- Aunque la gente le tiene miedo, el murcielago casi nunca ataca a las personas, es mas bien timido`
+    "id": "06",
+    "nombre": "EL MURCIÉLAGO",
+    "emoji": "🦇",
+    "archivo": "06-El-Murcielago.png",
+    "texto": "EL MURCIELAGO\n\n1. Tamano y cuanto mide\n- Es el unico mamifero que puede volar de verdad\n- El mas chiquito mide solo 3 cm, como una moneda\n- El mas grande, el zorro volador, mide hasta 1.5 metros con sus alas abiertas\n- Pesa de 2 gramos a 1 kilo, depende de cual sea\n- Vive de 10 a 30 anos, algunos viven hasta 40 anos, un monton para ser tan chiquito!\n\n2. De que se alimenta?\nDepende del murcielago:\n- La mayoria come insectos, como zancudos, polillas y moscas, come hasta 1,000 en una noche\n- Otros comen frutas, como platano, mango y guayaba\n- Otros toman nectar de flores, como los colibries\n- Solo 3 tipos toman sangre de animalitos, y son bien poquitos, viven en America\n\n3. Donde es su habitat?\n- Vive en todo el mundo, menos donde hace mucho frio\n- Vive en cuevas, arboles huecos, casas viejas, techos y debajo de puentes\n- Le gusta el lugar oscuro y tranquilo para dormir de dia\n- En Peru hay hartos murcielagos en la selva y en la costa\n\n4. Como es su reproduccion?\n- La mama esta embarazada de 2 a 6 meses\n- Tiene solo 1 bebe por vez, a veces 2\n- El bebe nace sin pelo y con los ojos cerrados\n- La mama lo lleva pegado a su pancita cuando vuela\n- Toma leche de su mama por 1 o 2 meses, hasta que aprende a volar\n- La mama conoce a su bebe por su olor y su llanto, entre miles de bebes\n\n5. Como es su evolucion?\n- Hace millones de anos, el murcielago era como un ratoncito que saltaba de arbol en arbol\n- Poco a poco, sus brazos se hicieron largos y entre sus dedos le salio una piel, como una capa\n- Esa piel se convirtio en sus alas\n- Asi aprendio a volar, y se hizo el unico animal con pelo que vuela\n\n6. Sus caracteristicas\n- Tiene alas, pero no son como las de los pajaros, son sus brazos con piel\n- Duerme colgado de cabeza, con sus patitas agarradas del techo\n- De noche sale a volar, de dia duerme, por eso le dicen animal nocturno\n- Tiene ecolocalizacion, o sea, grita bien fuerte, un grito que nosotros no escuchamos, y ese grito rebota en las cosas y asi sabe donde esta todo, aunque este a oscuras\n- Tiene orejas bien grandes para escuchar ese rebote\n- Tiene muy buena memoria, se acuerda donde hay fruta y donde esta su casa\n- Es bien limpio, se bana lamiendose como los gatos\n\n7. Dato curioso\n- Un solo murcielago puede comer 1,000 zancudos en una noche, por eso nos ayuda a que no nos piquen tanto\n- Los murcielagos que comen fruta ayudan a sembrar arboles, porque cuando hacen popo, salen las semillitas y nacen plantitas nuevas\n- Sin los murcielagos, no tendriamos chocolate, porque ellos polinizan la flor del cacao\n- Aunque la gente le tiene miedo, el murcielago casi nunca ataca a las personas, es mas bien timido"
   },
   {
-    id: "07",
-    nombre: "EL PINGÜINO",
-    emoji: "🐧",
-    archivo: "07-El-Pinguino.png",
-    texto: `EL PINGUINO
-
-1. Tamano y cuanto mide
-- Hay chiquitos y grandes
-- El mas chiquito, el pinguino azul, mide solo 30 cm, como una regla grande
-- El mas grande, el pinguino emperador, mide hasta 1.20 metros, como un nino de 8 anos
-- Pesa de 1 kilo a 40 kilos
-- Vive de 15 a 20 anos, el emperador puede vivir hasta 50 anos
-
-2. De que se alimenta?
-Es carnivoro, come cosas del mar:
-- Come pescados, calamares y krill, que son camaroncitos chiquitos
-- Para comer, se mete al agua y nada bien rapido para atraparlos
-- Puede comer hasta 2 kilos de pescado al dia
-- No toma agua dulce, toma agua salada del mar y su cuerpo la limpia solito
-
-3. Donde es su habitat?
-- Vive en el hemisferio sur, donde hace frio
-- Vive en la Antartida, en Chile, Argentina, Sudafrica, Australia y Nueva Zelanda
-- En Peru, tenemos el pinguino de Humboldt, que vive en la costa, en Paracas y en Ica
-- Le gusta el lugar frio, con hielo, rocas y mar cerca
-
-4. Como es su reproduccion?
-- La mama pone 1 o 2 huevitos
-- El papa y la mama se turnan para cuidar el huevo, lo ponen sobre sus patitas para que no se enfrie
-- El huevo se rompe a los 2 meses
-- El bebe nace con plumitas grises y bien gordito
-- Papa y mama le dan comida en su boca, pescado ya masticado
-- A los 2 meses, el bebe ya puede ir al agua solito
-
-5. Como es su evolucion?
-- Hace millones de anos, el pinguino si podia volar, como un pajaro normal
-- Pero con el tiempo, sus alas se hicieron chiquitas y duras, y se convirtieron en aletas para nadar
-- Su cuerpo se hizo gordito y con mucha grasa para aguantar el frio
-- Por eso ahora no vuela en el aire, pero vuela en el agua, nada bien rapido como si volara
-
-6. Sus caracteristicas
-- Es un ave, aunque no vuela, tiene plumas
-- Camina derechito y despacito, como si fuera un senorito
-- Cuando quiere ir rapido en el hielo, se tira de pancita y se resbala, como si fuera un tobogan!
-- Tiene plumas bien pegaditas y una grasita abajo que lo abriga del frio
-- Es bien bueno nadando, nada hasta 40 km por hora
-- Puede estar bajo el agua 20 minutos sin respirar
-- Vive en grupo bien grande, que se llama colonia, a veces de miles de pinguinos, para darse calor
-
-7. Dato curioso
-- El pinguino emperador es el papa mas bueno del mundo: cuida el huevo 2 meses sin comer nada, en el frio, con viento y nieve, parado, sin moverse
-- Los pinguinos se enamoran para toda la vida, buscan a su misma parejita cada ano
-- Cuando se quieren, se regalan piedritas, como si fuera un anillo
-- Su traje blanco y negro no es por bonito, es para esconderse: desde arriba se ve negro como el mar, y desde abajo se ve blanco como el hielo`
+    "id": "07",
+    "nombre": "EL PINGÜINO",
+    "emoji": "🐧",
+    "archivo": "07-El-Pinguino.png",
+    "texto": "EL PINGUINO\n\n1. Tamano y cuanto mide\n- Hay chiquitos y grandes\n- El mas chiquito, el pinguino azul, mide solo 30 cm, como una regla grande\n- El mas grande, el pinguino emperador, mide hasta 1.20 metros, como un nino de 8 anos\n- Pesa de 1 kilo a 40 kilos\n- Vive de 15 a 20 anos, el emperador puede vivir hasta 50 anos\n\n2. De que se alimenta?\nEs carnivoro, come cosas del mar:\n- Come pescados, calamares y krill, que son camaroncitos chiquitos\n- Para comer, se mete al agua y nada bien rapido para atraparlos\n- Puede comer hasta 2 kilos de pescado al dia\n- No toma agua dulce, toma agua salada del mar y su cuerpo la limpia solito\n\n3. Donde es su habitat?\n- Vive en el hemisferio sur, donde hace frio\n- Vive en la Antartida, en Chile, Argentina, Sudafrica, Australia y Nueva Zelanda\n- En Peru, tenemos el pinguino de Humboldt, que vive en la costa, en Paracas y en Ica\n- Le gusta el lugar frio, con hielo, rocas y mar cerca\n\n4. Como es su reproduccion?\n- La mama pone 1 o 2 huevitos\n- El papa y la mama se turnan para cuidar el huevo, lo ponen sobre sus patitas para que no se enfrie\n- El huevo se rompe a los 2 meses\n- El bebe nace con plumitas grises y bien gordito\n- Papa y mama le dan comida en su boca, pescado ya masticado\n- A los 2 meses, el bebe ya puede ir al agua solito\n\n5. Como es su evolucion?\n- Hace millones de anos, el pinguino si podia volar, como un pajaro normal\n- Pero con el tiempo, sus alas se hicieron chiquitas y duras, y se convirtieron en aletas para nadar\n- Su cuerpo se hizo gordito y con mucha grasa para aguantar el frio\n- Por eso ahora no vuela en el aire, pero vuela en el agua, nada bien rapido como si volara\n\n6. Sus caracteristicas\n- Es un ave, aunque no vuela, tiene plumas\n- Camina derechito y despacito, como si fuera un senorito\n- Cuando quiere ir rapido en el hielo, se tira de pancita y se resbala, como si fuera un tobogan!\n- Tiene plumas bien pegaditas y una grasita abajo que lo abriga del frio\n- Es bien bueno nadando, nada hasta 40 km por hora\n- Puede estar bajo el agua 20 minutos sin respirar\n- Vive en grupo bien grande, que se llama colonia, a veces de miles de pinguinos, para darse calor\n\n7. Dato curioso\n- El pinguino emperador es el papa mas bueno del mundo: cuida el huevo 2 meses sin comer nada, en el frio, con viento y nieve, parado, sin moverse\n- Los pinguinos se enamoran para toda la vida, buscan a su misma parejita cada ano\n- Cuando se quieren, se regalan piedritas, como si fuera un anillo\n- Su traje blanco y negro no es por bonito, es para esconderse: desde arriba se ve negro como el mar, y desde abajo se ve blanco como el hielo"
   },
   {
-    id: "08",
-    nombre: "EL COCODRILO",
-    emoji: "🐊",
-    archivo: "08-El-Cocodrilo.png",
-    texto: `EL COCODRILO
-
-1. Tamano y cuanto mide
-- Es uno de los reptiles mas grandes del mundo
-- Mide de 2 a 6 metros, como 2 carros juntos
-- El mas grande, el cocodrilo de agua salada, puede medir hasta 7 metros
-- Pesa de 200 a 1,000 kilos, como un carro chiquito
-- Vive de 70 a 100 anos, vive mas que las personas!
-
-2. De que se alimenta?
-Es carnivoro, come carne:
-- Come peces, ranas, pajaros, tortugas y animales que van a tomar agua
-- Los grandes comen venados, cerdos, bufalos y hasta tiburones chiquitos
-- No mastica, muerde y traga pedazos grandes
-- Puede pasar meses sin comer, porque guarda la energia
-- Cuando caza, se queda quieto como un tronco y pum! salta bien rapido
-
-3. Donde es su habitat?
-- Vive en lugares calientes, en rios, lagos, pantanos y manglares
-- Vive en Africa, Asia, Australia y America
-- En Peru, vive en la selva y en Tumbes, se llama caiman o lagarto
-- Le gusta el lugar con agua y sol, porque le gusta tomar sol para calentarse
-
-4. Como es su reproduccion?
-- La mama pone de 20 a 80 huevitos en un nido de hojas y tierra
-- Los huevitos se quedan calientitos por 2 a 3 meses
-- La mama los cuida y cuando nacen, los lleva en su boca hasta el agua, con mucho cuidado
-- Los bebes nacen chiquitos, miden solo 20 cm
-- La mama los cuida por 1 ano, hasta que ya saben cazar solitos
-- Si la temperatura del nido es caliente, nacen machitos, y si es fria, nacen hembritas, que loco!
-
-5. Como es su evolucion?
-- El cocodrilo es bien, bien antiguo, vivia cuando vivian los dinosaurios, hace mas de 200 millones de anos
-- Antes era mas grande y vivia en el mar
-- Con el tiempo se hizo mas chiquito, pero casi no cambio, porque su cuerpo ya era perfecto para cazar
-- Por eso le dicen fosil viviente, porque es igualito a como era hace millones de anos
-
-6. Sus caracteristicas
-- Tiene la piel dura, con escamas como una armadura, que lo protege
-- Tiene 80 dientes, y cuando se le cae uno, le sale otro nuevo, toda su vida!
-- Tiene los ojos y la nariz arriba de su cabeza, para poder ver y respirar aunque este casi todo bajo el agua
-- Puede correr en tierra hasta 17 km por hora, por poquito rato
-- En el agua nada bien rapido, hasta 30 km por hora
-- Puede estar bajo el agua 1 hora sin respirar
-- Tiene la mordida mas fuerte de todos los animales
-
-7. Dato curioso
-- El cocodrilo llora cuando come, por eso la gente dice "lagrimas de cocodrilo", pero no es porque este triste, es porque sus ojitos botan agua cuando aprieta su mandibula
-- No puede sacar su lengua, su lengua esta pegada
-- Tiene un amiguito que le limpia los dientes: un pajarito que se mete en su boca y el cocodrilo no le hace nada
-- Aunque parece malo, es bien buen papa y mama, cuida mucho a sus bebes`
+    "id": "08",
+    "nombre": "EL COCODRILO",
+    "emoji": "🐊",
+    "archivo": "08-El-Cocodrilo.png",
+    "texto": "EL COCODRILO\n\n1. Tamano y cuanto mide\n- Es uno de los reptiles mas grandes del mundo\n- Mide de 2 a 6 metros, como 2 carros juntos\n- El mas grande, el cocodrilo de agua salada, puede medir hasta 7 metros\n- Pesa de 200 a 1,000 kilos, como un carro chiquito\n- Vive de 70 a 100 anos, vive mas que las personas!\n\n2. De que se alimenta?\nEs carnivoro, come carne:\n- Come peces, ranas, pajaros, tortugas y animales que van a tomar agua\n- Los grandes comen venados, cerdos, bufalos y hasta tiburones chiquitos\n- No mastica, muerde y traga pedazos grandes\n- Puede pasar meses sin comer, porque guarda la energia\n- Cuando caza, se queda quieto como un tronco y pum! salta bien rapido\n\n3. Donde es su habitat?\n- Vive en lugares calientes, en rios, lagos, pantanos y manglares\n- Vive en Africa, Asia, Australia y America\n- En Peru, vive en la selva y en Tumbes, se llama caiman o lagarto\n- Le gusta el lugar con agua y sol, porque le gusta tomar sol para calentarse\n\n4. Como es su reproduccion?\n- La mama pone de 20 a 80 huevitos en un nido de hojas y tierra\n- Los huevitos se quedan calientitos por 2 a 3 meses\n- La mama los cuida y cuando nacen, los lleva en su boca hasta el agua, con mucho cuidado\n- Los bebes nacen chiquitos, miden solo 20 cm\n- La mama los cuida por 1 ano, hasta que ya saben cazar solitos\n- Si la temperatura del nido es caliente, nacen machitos, y si es fria, nacen hembritas, que loco!\n\n5. Como es su evolucion?\n- El cocodrilo es bien, bien antiguo, vivia cuando vivian los dinosaurios, hace mas de 200 millones de anos\n- Antes era mas grande y vivia en el mar\n- Con el tiempo se hizo mas chiquito, pero casi no cambio, porque su cuerpo ya era perfecto para cazar\n- Por eso le dicen fosil viviente, porque es igualito a como era hace millones de anos\n\n6. Sus caracteristicas\n- Tiene la piel dura, con escamas como una armadura, que lo protege\n- Tiene 80 dientes, y cuando se le cae uno, le sale otro nuevo, toda su vida!\n- Tiene los ojos y la nariz arriba de su cabeza, para poder ver y respirar aunque este casi todo bajo el agua\n- Puede correr en tierra hasta 17 km por hora, por poquito rato\n- En el agua nada bien rapido, hasta 30 km por hora\n- Puede estar bajo el agua 1 hora sin respirar\n- Tiene la mordida mas fuerte de todos los animales\n\n7. Dato curioso\n- El cocodrilo llora cuando come, por eso la gente dice \"lagrimas de cocodrilo\", pero no es porque este triste, es porque sus ojitos botan agua cuando aprieta su mandibula\n- No puede sacar su lengua, su lengua esta pegada\n- Tiene un amiguito que le limpia los dientes: un pajarito que se mete en su boca y el cocodrilo no le hace nada\n- Aunque parece malo, es bien buen papa y mama, cuida mucho a sus bebes"
   },
   {
-    id: "09",
-    nombre: "LA TORTUGA",
-    emoji: "🐢",
-    archivo: "09-La-Tortuga.png",
-    texto: `LA TORTUGA
-
-1. Tamano y cuanto mide
-- Hay chiquitas y bien grandes
-- La mas chiquita mide solo 10 cm, como tu manito
-- La mas grande, la tortuga laud, mide hasta 2 metros y pesa 900 kilos, como un carro
-- Las de tierra pesan de 1 a 200 kilos
-- Vive de 50 a 150 anos, es el animal que mas vive! Algunas viven mas que las personas
-
-2. De que se alimenta?
-Depende de la tortuga:
-- Las de tierra comen pasto, hojas, flores y frutitas, son herbivoras
-- Las de mar comen algas, medusas, camaroncitos y pescaditos
-- Les encanta la lechuga, el platano y la zanahoria
-- Comen despacito, muerden con su boquita dura, porque no tienen dientes
-
-3. Donde es su habitat?
-- Vive en casi todo el mundo, en tierra y en mar
-- Las de tierra viven en el campo, jardines y bosques
-- Las de mar viven en el oceano, y solo salen a la playa a poner sus huevitos
-- En Peru, hay tortugas marinas en Tumbes, Piura y en la selva hay tortugas de rio
-- Le gusta el lugar con sol, agua y plantitas para comer
-
-4. Como es su reproduccion?
-- La mama pone de 5 a 100 huevitos en un hueco en la arena o tierra
-- Los tapa y se va, no los cuida
-- Los huevitos se quedan calientitos por 2 a 3 meses
-- Los bebes rompen el huevo solitos y salen corriendo al agua o a esconderse
-- Si la arena es caliente, nacen hembritas, y si es fria, nacen machitos
-- La tortuguita ya nace con su caparazon
-
-5. Como es su evolucion?
-- La tortuga es bien antigua, vivia con los dinosaurios, hace mas de 200 millones de anos
-- Antes no tenia caparazon, tenia costillas anchas
-- Poco a poco, sus costillas se fueron juntando y se hicieron duras, hasta convertirse en su caparazon
-- Por eso ahora su caparazon es parte de su cuerpo, no se lo puede quitar, como si fuera su hueso
-
-6. Sus caracteristicas
-- Tiene un caparazon duro que la protege, es como su casita que lleva a todos lados
-- Cuando tiene miedo, esconde su cabeza, sus patitas y su colita adentro del caparazon
-- Camina despacito, pero es bien fuerte y paciente
-- No tiene dientes, tiene un pico duro para morder su comida
-- Las de mar nadan bien bonito, con sus aletas como si volaran en el agua
-- Puede aguantar horas sin respirar bajo el agua
-- Es bien tranquila, no hace bulla, le gusta tomar sol
-
-7. Dato curioso
-- La tortuga no se puede salir de su caparazon, su caparazon es su columna y sus costillas
-- Algunas tortugas lloran, pero no es porque esten tristes, es para botar la sal del mar por sus ojitos
-- La tortuga marina puede viajar 10,000 km en el mar, y siempre regresa a la misma playa donde nacio, para poner sus huevitos
-- Aunque camina lento, gana la carrera, como en el cuento de la liebre y la tortuga, porque nunca se rinde`
+    "id": "09",
+    "nombre": "LA TORTUGA",
+    "emoji": "🐢",
+    "archivo": "09-La-Tortuga.png",
+    "texto": "LA TORTUGA\n\n1. Tamano y cuanto mide\n- Hay chiquitas y bien grandes\n- La mas chiquita mide solo 10 cm, como tu manito\n- La mas grande, la tortuga laud, mide hasta 2 metros y pesa 900 kilos, como un carro\n- Las de tierra pesan de 1 a 200 kilos\n- Vive de 50 a 150 anos, es el animal que mas vive! Algunas viven mas que las personas\n\n2. De que se alimenta?\nDepende de la tortuga:\n- Las de tierra comen pasto, hojas, flores y frutitas, son herbivoras\n- Las de mar comen algas, medusas, camaroncitos y pescaditos\n- Les encanta la lechuga, el platano y la zanahoria\n- Comen despacito, muerden con su boquita dura, porque no tienen dientes\n\n3. Donde es su habitat?\n- Vive en casi todo el mundo, en tierra y en mar\n- Las de tierra viven en el campo, jardines y bosques\n- Las de mar viven en el oceano, y solo salen a la playa a poner sus huevitos\n- En Peru, hay tortugas marinas en Tumbes, Piura y en la selva hay tortugas de rio\n- Le gusta el lugar con sol, agua y plantitas para comer\n\n4. Como es su reproduccion?\n- La mama pone de 5 a 100 huevitos en un hueco en la arena o tierra\n- Los tapa y se va, no los cuida\n- Los huevitos se quedan calientitos por 2 a 3 meses\n- Los bebes rompen el huevo solitos y salen corriendo al agua o a esconderse\n- Si la arena es caliente, nacen hembritas, y si es fria, nacen machitos\n- La tortuguita ya nace con su caparazon\n\n5. Como es su evolucion?\n- La tortuga es bien antigua, vivia con los dinosaurios, hace mas de 200 millones de anos\n- Antes no tenia caparazon, tenia costillas anchas\n- Poco a poco, sus costillas se fueron juntando y se hicieron duras, hasta convertirse en su caparazon\n- Por eso ahora su caparazon es parte de su cuerpo, no se lo puede quitar, como si fuera su hueso\n\n6. Sus caracteristicas\n- Tiene un caparazon duro que la protege, es como su casita que lleva a todos lados\n- Cuando tiene miedo, esconde su cabeza, sus patitas y su colita adentro del caparazon\n- Camina despacito, pero es bien fuerte y paciente\n- No tiene dientes, tiene un pico duro para morder su comida\n- Las de mar nadan bien bonito, con sus aletas como si volaran en el agua\n- Puede aguantar horas sin respirar bajo el agua\n- Es bien tranquila, no hace bulla, le gusta tomar sol\n\n7. Dato curioso\n- La tortuga no se puede salir de su caparazon, su caparazon es su columna y sus costillas\n- Algunas tortugas lloran, pero no es porque esten tristes, es para botar la sal del mar por sus ojitos\n- La tortuga marina puede viajar 10,000 km en el mar, y siempre regresa a la misma playa donde nacio, para poner sus huevitos\n- Aunque camina lento, gana la carrera, como en el cuento de la liebre y la tortuga, porque nunca se rinde"
   },
   {
-    id: "10",
-    nombre: "EL PERRO",
-    emoji: "🐶",
-    archivo: "10-El-Perro.png",
-    texto: `EL PERRO
-
-1. Tamano y cuanto mide
-- Hay chiquitos y grandotes
-- El mas chiquito, el chihuahua, mide solo 15 cm, como una botella
-- El mas grande, el gran danes, mide hasta 1 metro parado, y parado en 2 patas mide mas de 2 metros
-- Pesa de 1 kilo a 90 kilos, depende de la raza
-- Vive de 10 a 15 anos, los chiquitos viven mas que los grandes
-
-2. De que se alimenta?
-Es omnivoro, come de todo un poco:
-- Come croquetas, carne, pollo, arroz y verduras
-- Le encanta la zanahoria, la manzana y el platano
-- Toma bastante aguita
-- Ojo! No puede comer chocolate, uvas, cebolla ni ajo, porque le hacen dano
-
-3. Donde es su habitat?
-- Vive en todo el mundo, con las personas
-- Vive en casas, en el campo, en granjas y en la calle, pero mas feliz en una casa con su familia
-- Le gusta el lugar con espacio para correr, con su camita y su platito de comida
-- Es el primer animal que el hombre hizo su amigo, hace mas de 15,000 anos
-
-4. Como es su reproduccion?
-- La mama esta embarazada de 2 meses, 60 dias
-- Tiene de 1 a 10 perritos por vez, depende de la raza
-- Los perritos nacen con los ojos cerrados y sin dientes
-- A los 15 dias abren sus ojitos
-- Toman leche de su mama por 1 mes y medio, hasta que ya pueden comer croquetas
-- La mama los cuida, los bana con su lengua y les ensena a jugar
-
-5. Como es su evolucion?
-- Antes, el perro era un lobo, que vivia en el bosque
-- Los lobos mas mansitos se acercaron a las personas para comer lo que sobraba
-- Poco a poco, las personas los fueron cuidando y se hicieron sus amigos
-- Con el tiempo, se hicieron mas chiquitos, mas mansos y con diferentes colores y formas, hasta convertirse en los perros que tenemos ahora
-- Por eso el perro es primo del lobo
-
-6. Sus caracteristicas
-- Tiene muy buen olfato, huele 10,000 veces mejor que nosotros, por eso puede encontrar cosas perdidas y hasta detectar enfermedades
-- Escucha sonidos que nosotros no escuchamos
-- Mueve su colita cuando esta feliz
-- Es bien fiel, nunca te abandona, te espera y te quiere aunque estes enojado
-- Es bien inteligente, aprende a sentarse, a dar la patita, a traer la pelota y a cuidar la casa
-- Tiene 4 patas, hocico, orejas y un pelaje de diferentes colores
-- Le gusta que le rasquen la pancita y que lo saquen a pasear
-
-7. Dato curioso
-- El perro suda por sus patitas y por su lengua, por eso cuando tiene calor saca la lengua y jadea
-- Cada perro tiene su nariz diferente, como nuestra huella, no hay 2 narices iguales
-- El perro entiende hasta 250 palabras, como un nino chiquito de 2 anos
-- Cuando bosteza y tu bostezas, es porque te quiere mucho, se contagia de tu bostezo!
-- Es el unico animal que mira a los ojos a las personas para decirle que las quiere`
+    "id": "10",
+    "nombre": "EL PERRO",
+    "emoji": "🐶",
+    "archivo": "10-El-Perro.png",
+    "texto": "EL PERRO\n\n1. Tamano y cuanto mide\n- Hay chiquitos y grandotes\n- El mas chiquito, el chihuahua, mide solo 15 cm, como una botella\n- El mas grande, el gran danes, mide hasta 1 metro parado, y parado en 2 patas mide mas de 2 metros\n- Pesa de 1 kilo a 90 kilos, depende de la raza\n- Vive de 10 a 15 anos, los chiquitos viven mas que los grandes\n\n2. De que se alimenta?\nEs omnivoro, come de todo un poco:\n- Come croquetas, carne, pollo, arroz y verduras\n- Le encanta la zanahoria, la manzana y el platano\n- Toma bastante aguita\n- Ojo! No puede comer chocolate, uvas, cebolla ni ajo, porque le hacen dano\n\n3. Donde es su habitat?\n- Vive en todo el mundo, con las personas\n- Vive en casas, en el campo, en granjas y en la calle, pero mas feliz en una casa con su familia\n- Le gusta el lugar con espacio para correr, con su camita y su platito de comida\n- Es el primer animal que el hombre hizo su amigo, hace mas de 15,000 anos\n\n4. Como es su reproduccion?\n- La mama esta embarazada de 2 meses, 60 dias\n- Tiene de 1 a 10 perritos por vez, depende de la raza\n- Los perritos nacen con los ojos cerrados y sin dientes\n- A los 15 dias abren sus ojitos\n- Toman leche de su mama por 1 mes y medio, hasta que ya pueden comer croquetas\n- La mama los cuida, los bana con su lengua y les ensena a jugar\n\n5. Como es su evolucion?\n- Antes, el perro era un lobo, que vivia en el bosque\n- Los lobos mas mansitos se acercaron a las personas para comer lo que sobraba\n- Poco a poco, las personas los fueron cuidando y se hicieron sus amigos\n- Con el tiempo, se hicieron mas chiquitos, mas mansos y con diferentes colores y formas, hasta convertirse en los perros que tenemos ahora\n- Por eso el perro es primo del lobo\n\n6. Sus caracteristicas\n- Tiene muy buen olfato, huele 10,000 veces mejor que nosotros, por eso puede encontrar cosas perdidas y hasta detectar enfermedades\n- Escucha sonidos que nosotros no escuchamos\n- Mueve su colita cuando esta feliz\n- Es bien fiel, nunca te abandona, te espera y te quiere aunque estes enojado\n- Es bien inteligente, aprende a sentarse, a dar la patita, a traer la pelota y a cuidar la casa\n- Tiene 4 patas, hocico, orejas y un pelaje de diferentes colores\n- Le gusta que le rasquen la pancita y que lo saquen a pasear\n\n7. Dato curioso\n- El perro suda por sus patitas y por su lengua, por eso cuando tiene calor saca la lengua y jadea\n- Cada perro tiene su nariz diferente, como nuestra huella, no hay 2 narices iguales\n- El perro entiende hasta 250 palabras, como un nino chiquito de 2 anos\n- Cuando bosteza y tu bostezas, es porque te quiere mucho, se contagia de tu bostezo!\n- Es el unico animal que mira a los ojos a las personas para decirle que las quiere"
   },
   {
-    id: "11",
-    nombre: "EL GATO",
-    emoji: "🐱",
-    archivo: "11-El-Gato.png",
-    texto: `EL GATO
-
-1. Tamano y cuanto mide
-- Es chiquito y agil
-- Mide de 25 a 35 cm de alto, como una regla larga
-- Con su cola mide hasta 70 cm de largo
-- Pesa de 2 a 7 kilos, los gatos gorditos pesan mas
-- Vive de 12 a 18 anos, algunos viven hasta 20 anos, si los cuidan bien
-
-2. De que se alimenta?
-Es carnivoro, le gusta la carne:
-- Come croquetas, pollo, pescado y carne
-- Le encanta el atun y el pollito
-- Toma aguita, pero poquita, porque no le gusta mucho el agua
-- Ojo! No puede tomar leche de vaca de grande, le hace doler su pancita, mejor solo aguita y sus croquetas
-
-3. Donde es su habitat?
-- Vive en todo el mundo, con las personas
-- Vive en casas, en techos, en jardines y en el campo
-- Le gusta el lugar calientito, con sol, con una camita suave y con un lugar alto para mirar todo
-- Es el animal mas popular para tener en casa, junto con el perro
-
-4. Como es su reproduccion?
-- La mama esta embarazada de 2 meses, 60 dias
-- Tiene de 1 a 6 gatitos por vez
-- Los gatitos nacen con los ojos cerrados y bien chiquitos
-- A los 10 dias abren sus ojitos
-- Toman leche de su mama por 1 mes y medio
-- La mama los carga con su boca del cuellito, y les ensena a cazar y a limpiarse
-
-5. Como es su evolucion?
-- Antes, el gato era un gato salvaje, que vivia en el desierto y en el bosque
-- Cuando las personas empezaron a guardar granos, vinieron los ratones a comerselos
-- Los gatos vinieron a cazar a los ratones, y las personas los dejaron quedarse porque les ayudaban
-- Poco a poco, se hicieron mas mansitos y se quedaron a vivir en nuestras casas
-- Por eso todavia le gusta cazar y salir de noche
-
-6. Sus caracteristicas
-- Tiene bigotes largos, que le sirven para medir si pasa por un lugar chiquito
-- Tiene unas afiladas que puede esconder y sacar cuando quiere, como si fueran navajitas
-- Tiene la lengua aspera, como una lija, para limpiarse y para peinarse
-- Ve muy bien de noche, ve 6 veces mejor que nosotros en la oscuridad
-- Cae siempre parado, aunque se caiga de alto, porque gira su cuerpo en el aire
-- Es bien limpio, se bana solito lamiendose todo el dia
-- Cuando esta feliz, ronronea, hace un sonido como un motorcito: prrrrr
-
-7. Dato curioso
-- El gato duerme 16 horas al dia, duerme mas que nosotros! Es el animal mas dormilon
-- Cuando te trae un raton o un bichito, no es porque sea malo, es porque te esta ensenando a cazar, como si fueras su bebe
-- Los gatos no pueden saborear lo dulce, no sienten el sabor dulce como nosotros
-- Cada gato tiene su maullido diferente, y solo maulla para hablar con las personas, entre gatos no se maullan, se hablan con otros sonidos
-- Si te parpadea lento, te esta diciendo "te quiero" en idioma gato`
+    "id": "11",
+    "nombre": "EL GATO",
+    "emoji": "🐱",
+    "archivo": "11-El-Gato.png",
+    "texto": "EL GATO\n\n1. Tamano y cuanto mide\n- Es chiquito y agil\n- Mide de 25 a 35 cm de alto, como una regla larga\n- Con su cola mide hasta 70 cm de largo\n- Pesa de 2 a 7 kilos, los gatos gorditos pesan mas\n- Vive de 12 a 18 anos, algunos viven hasta 20 anos, si los cuidan bien\n\n2. De que se alimenta?\nEs carnivoro, le gusta la carne:\n- Come croquetas, pollo, pescado y carne\n- Le encanta el atun y el pollito\n- Toma aguita, pero poquita, porque no le gusta mucho el agua\n- Ojo! No puede tomar leche de vaca de grande, le hace doler su pancita, mejor solo aguita y sus croquetas\n\n3. Donde es su habitat?\n- Vive en todo el mundo, con las personas\n- Vive en casas, en techos, en jardines y en el campo\n- Le gusta el lugar calientito, con sol, con una camita suave y con un lugar alto para mirar todo\n- Es el animal mas popular para tener en casa, junto con el perro\n\n4. Como es su reproduccion?\n- La mama esta embarazada de 2 meses, 60 dias\n- Tiene de 1 a 6 gatitos por vez\n- Los gatitos nacen con los ojos cerrados y bien chiquitos\n- A los 10 dias abren sus ojitos\n- Toman leche de su mama por 1 mes y medio\n- La mama los carga con su boca del cuellito, y les ensena a cazar y a limpiarse\n\n5. Como es su evolucion?\n- Antes, el gato era un gato salvaje, que vivia en el desierto y en el bosque\n- Cuando las personas empezaron a guardar granos, vinieron los ratones a comerselos\n- Los gatos vinieron a cazar a los ratones, y las personas los dejaron quedarse porque les ayudaban\n- Poco a poco, se hicieron mas mansitos y se quedaron a vivir en nuestras casas\n- Por eso todavia le gusta cazar y salir de noche\n\n6. Sus caracteristicas\n- Tiene bigotes largos, que le sirven para medir si pasa por un lugar chiquito\n- Tiene unas afiladas que puede esconder y sacar cuando quiere, como si fueran navajitas\n- Tiene la lengua aspera, como una lija, para limpiarse y para peinarse\n- Ve muy bien de noche, ve 6 veces mejor que nosotros en la oscuridad\n- Cae siempre parado, aunque se caiga de alto, porque gira su cuerpo en el aire\n- Es bien limpio, se bana solito lamiendose todo el dia\n- Cuando esta feliz, ronronea, hace un sonido como un motorcito: prrrrr\n\n7. Dato curioso\n- El gato duerme 16 horas al dia, duerme mas que nosotros! Es el animal mas dormilon\n- Cuando te trae un raton o un bichito, no es porque sea malo, es porque te esta ensenando a cazar, como si fueras su bebe\n- Los gatos no pueden saborear lo dulce, no sienten el sabor dulce como nosotros\n- Cada gato tiene su maullido diferente, y solo maulla para hablar con las personas, entre gatos no se maullan, se hablan con otros sonidos\n- Si te parpadea lento, te esta diciendo \"te quiero\" en idioma gato"
   },
   {
-    id: "12",
-    nombre: "EL TIBURÓN",
-    emoji: "🦈",
-    archivo: "12-El-Tiburon.png",
-    texto: `EL TIBURON
-
-1. Tamano y cuanto mide
-- Hay chiquitos y gigantes
-- El mas chiquito, el tiburon linterna, mide solo 20 cm, como tu manito
-- El mas grande, el tiburon ballena, mide hasta 12 metros, como 2 buses juntos
-- Pesa de 1 kilo a 20,000 kilos, el tiburon ballena pesa como 3 elefantes
-- Vive de 20 a 100 anos, depende del tiburon, el de Groenlandia puede vivir hasta 400 anos
-
-2. De que se alimenta?
-Es carnivoro, come carne del mar:
-- Come peces, calamares, cangrejos, tortugas y focas
-- El tiburon ballena, que es el mas grande, come plancton, que son bichitos chiquitos del mar, y camaroncitos
-- No mastica mucho, muerde y traga
-- Puede pasar semanas sin comer, despues de comer bien
-
-3. Donde es su habitat?
-- Vive en todos los oceanos del mundo, en agua salada
-- Vive en el mar profundo, en los arrecifes, y cerca de la costa
-- En Peru, hay tiburones en el mar de Piura, Tumbes y en el Callao
-- Le gusta el agua fria y caliente, depende del tiburon
-
-4. Como es su reproduccion?
-- Depende del tiburon:
-- Unos ponen huevos, que parecen bolsitas raras, que se quedan en el fondo del mar
-- Otros tienen a sus bebes vivos, adentro de su pancita
-- La mama tiburon tiene de 2 a 100 bebes por vez
-- Los bebes nacen ya solos, y desde chiquitos ya saben nadar y cazar
-- La mama no los cuida, los deja solitos desde que nacen
-
-5. Como es su evolucion?
-- El tiburon es bien, bien antiguo, vivia antes que los dinosaurios, hace mas de 400 millones de anos
-- Antes era mas chiquito y tenia escamas diferentes
-- Con el tiempo se hizo mas grande, con dientes filosos y un cuerpo perfecto para nadar rapido
-- Casi no ha cambiado, porque su cuerpo ya era perfecto para ser el cazador del mar
-- Por eso le dicen fosil viviente, igual que el cocodrilo
-
-6. Sus caracteristicas
-- Tiene el cuerpo de cartilago, no de hueso como nosotros, por eso es mas liviano y flexible
-- Tiene 5 a 7 filas de dientes, y cuando se le cae uno, le sale otro nuevo, toda su vida! Puede tener hasta 3,000 dientes en su vida
-- Tiene una nariz super buena, puede oler una gotita de sangre a 1 km de distancia
-- Tiene un sentido especial, puede sentir la electricidad de los animales, para encontrarlos aunque esten escondidos en la arena
-- Nada bien rapido, hasta 70 km por hora, el tiburon mako es el mas rapido
-- Tiene que estar nadando siempre, si se queda quieto se ahoga, porque asi respira
-- Tiene la piel aspera, como una lija
-
-7. Dato curioso
-- El tiburon no es malo como en las peliculas, casi nunca ataca a las personas, le tenemos mas miedo nosotros que el a nosotros
-- Las personas matan mas tiburones que los tiburones a las personas
-- El tiburon ballena es tan tranquilo, que los buzos nadan con el y no les hace nada
-- No puede parpadear, por eso cuando va a morder, cierra sus ojos para protegerse
-- Si le das la vuelta, se queda dormido, se llama inmovilidad tonica, como si lo hipnotizara!`
+    "id": "12",
+    "nombre": "EL TIBURÓN",
+    "emoji": "🦈",
+    "archivo": "12-El-Tiburon.png",
+    "texto": "EL TIBURON\n\n1. Tamano y cuanto mide\n- Hay chiquitos y gigantes\n- El mas chiquito, el tiburon linterna, mide solo 20 cm, como tu manito\n- El mas grande, el tiburon ballena, mide hasta 12 metros, como 2 buses juntos\n- Pesa de 1 kilo a 20,000 kilos, el tiburon ballena pesa como 3 elefantes\n- Vive de 20 a 100 anos, depende del tiburon, el de Groenlandia puede vivir hasta 400 anos\n\n2. De que se alimenta?\nEs carnivoro, come carne del mar:\n- Come peces, calamares, cangrejos, tortugas y focas\n- El tiburon ballena, que es el mas grande, come plancton, que son bichitos chiquitos del mar, y camaroncitos\n- No mastica mucho, muerde y traga\n- Puede pasar semanas sin comer, despues de comer bien\n\n3. Donde es su habitat?\n- Vive en todos los oceanos del mundo, en agua salada\n- Vive en el mar profundo, en los arrecifes, y cerca de la costa\n- En Peru, hay tiburones en el mar de Piura, Tumbes y en el Callao\n- Le gusta el agua fria y caliente, depende del tiburon\n\n4. Como es su reproduccion?\n- Depende del tiburon:\n- Unos ponen huevos, que parecen bolsitas raras, que se quedan en el fondo del mar\n- Otros tienen a sus bebes vivos, adentro de su pancita\n- La mama tiburon tiene de 2 a 100 bebes por vez\n- Los bebes nacen ya solos, y desde chiquitos ya saben nadar y cazar\n- La mama no los cuida, los deja solitos desde que nacen\n\n5. Como es su evolucion?\n- El tiburon es bien, bien antiguo, vivia antes que los dinosaurios, hace mas de 400 millones de anos\n- Antes era mas chiquito y tenia escamas diferentes\n- Con el tiempo se hizo mas grande, con dientes filosos y un cuerpo perfecto para nadar rapido\n- Casi no ha cambiado, porque su cuerpo ya era perfecto para ser el cazador del mar\n- Por eso le dicen fosil viviente, igual que el cocodrilo\n\n6. Sus caracteristicas\n- Tiene el cuerpo de cartilago, no de hueso como nosotros, por eso es mas liviano y flexible\n- Tiene 5 a 7 filas de dientes, y cuando se le cae uno, le sale otro nuevo, toda su vida! Puede tener hasta 3,000 dientes en su vida\n- Tiene una nariz super buena, puede oler una gotita de sangre a 1 km de distancia\n- Tiene un sentido especial, puede sentir la electricidad de los animales, para encontrarlos aunque esten escondidos en la arena\n- Nada bien rapido, hasta 70 km por hora, el tiburon mako es el mas rapido\n- Tiene que estar nadando siempre, si se queda quieto se ahoga, porque asi respira\n- Tiene la piel aspera, como una lija\n\n7. Dato curioso\n- El tiburon no es malo como en las peliculas, casi nunca ataca a las personas, le tenemos mas miedo nosotros que el a nosotros\n- Las personas matan mas tiburones que los tiburones a las personas\n- El tiburon ballena es tan tranquilo, que los buzos nadan con el y no les hace nada\n- No puede parpadear, por eso cuando va a morder, cierra sus ojos para protegerse\n- Si le das la vuelta, se queda dormido, se llama inmovilidad tonica, como si lo hipnotizara!"
   },
   {
-    id: "13",
-    nombre: "EL CAMELLO",
-    emoji: "🐪",
-    archivo: "13-El-Camello.png",
-    texto: `EL CAMELLO
-
-1. Tamano y cuanto mide
-- Es bien alto y fuerte
-- Mide de 1.80 a 2.30 metros hasta su joroba, como una puerta
-- Pesa de 400 a 800 kilos, como un caballo gordote
-- Vive de 40 a 50 anos
-- Hay 2 tipos: el de 1 joroba, que se llama dromedario, y el de 2 jorobas, que se llama camello bactriano
-
-2. De que se alimenta?
-Es herbivoro, solo come plantas:
-- Come pasto seco, hojas, ramas, cactus y plantas del desierto que otros animales no quieren comer
-- Puede comer plantas con espinas, porque tiene la boca bien dura
-- Come hasta 30 kilos al dia
-- Toma 100 litros de agua en 10 minutos, como una tina llena de una sola vez!
-
-3. Donde es su habitat?
-- Vive en el desierto, donde hace mucho calor de dia y mucho frio de noche
-- Vive en Africa, Asia y Medio Oriente, en el desierto del Sahara y en Arabia
-- Le gusta el lugar con arena, sol y poquita agua
-- Es el animal que mejor aguanta el desierto, por eso le dicen "el barco del desierto"
-
-4. Como es su reproduccion?
-- La mama esta embarazada de 13 meses, mas de un ano
-- Tiene solo 1 bebe por vez, se llama camellito
-- El camellito nace sin joroba, su jorobita sale despues
-- A las pocas horas de nacer, ya puede caminar
-- Toma leche de su mama por 1 ano
-- La mama lo cuida mucho, y lo lleva con ella a todos lados
-
-5. Como es su evolucion?
-- Hace millones de anos, el camello vivia en America, donde ahora es Estados Unidos
-- Era chiquito, del tamano de una cabra, y no tenia joroba
-- Con el tiempo, viajo a otros lugares, y su cuerpo se hizo grande para aguantar el desierto
-- Su joroba aparecio para guardar comida, y sus patas se hicieron anchas para caminar en la arena sin hundirse
-
-6. Sus caracteristicas
-- Tiene joroba en su espalda, pero no guarda agua, guarda grasa, que le sirve como comida cuando no hay nada que comer
-- Tiene pestanas bien largas y 2 filas de pestanas, para que no le entre arena a los ojos
-- Puede cerrar su nariz, como si fuera una puertita, para que no le entre arena cuando hay tormenta
-- Tiene las patas anchas, como chanclas, para no hundirse en la arena
-- Puede aguantar 15 dias sin tomar agua, y 1 mes sin comer
-- No suda mucho, para no perder agua
-- Es bien fuerte, puede cargar hasta 200 kilos en su espalda, como si cargara a 3 personas
-
-7. Dato curioso
-- El camello puede tomar agua salada, agua del mar! Y no le pasa nada
-- Su leche es bien buena, la gente del desierto la toma todos los dias
-- Cuando esta enojado, escupe, puaaaj! Escupe comida de su pancita
-- Puede ver bien lejos en el desierto, y se acuerda donde hay agua, aunque haya pasado hace anos
-- Su cuerpo puede aguantar 50 grados de calor, como si estuviera en un horno, y no le pasa nada`
+    "id": "13",
+    "nombre": "EL CAMELLO",
+    "emoji": "🐪",
+    "archivo": "13-El-Camello.png",
+    "texto": "EL CAMELLO\n\n1. Tamano y cuanto mide\n- Es bien alto y fuerte\n- Mide de 1.80 a 2.30 metros hasta su joroba, como una puerta\n- Pesa de 400 a 800 kilos, como un caballo gordote\n- Vive de 40 a 50 anos\n- Hay 2 tipos: el de 1 joroba, que se llama dromedario, y el de 2 jorobas, que se llama camello bactriano\n\n2. De que se alimenta?\nEs herbivoro, solo come plantas:\n- Come pasto seco, hojas, ramas, cactus y plantas del desierto que otros animales no quieren comer\n- Puede comer plantas con espinas, porque tiene la boca bien dura\n- Come hasta 30 kilos al dia\n- Toma 100 litros de agua en 10 minutos, como una tina llena de una sola vez!\n\n3. Donde es su habitat?\n- Vive en el desierto, donde hace mucho calor de dia y mucho frio de noche\n- Vive en Africa, Asia y Medio Oriente, en el desierto del Sahara y en Arabia\n- Le gusta el lugar con arena, sol y poquita agua\n- Es el animal que mejor aguanta el desierto, por eso le dicen \"el barco del desierto\"\n\n4. Como es su reproduccion?\n- La mama esta embarazada de 13 meses, mas de un ano\n- Tiene solo 1 bebe por vez, se llama camellito\n- El camellito nace sin joroba, su jorobita sale despues\n- A las pocas horas de nacer, ya puede caminar\n- Toma leche de su mama por 1 ano\n- La mama lo cuida mucho, y lo lleva con ella a todos lados\n\n5. Como es su evolucion?\n- Hace millones de anos, el camello vivia en America, donde ahora es Estados Unidos\n- Era chiquito, del tamano de una cabra, y no tenia joroba\n- Con el tiempo, viajo a otros lugares, y su cuerpo se hizo grande para aguantar el desierto\n- Su joroba aparecio para guardar comida, y sus patas se hicieron anchas para caminar en la arena sin hundirse\n\n6. Sus caracteristicas\n- Tiene joroba en su espalda, pero no guarda agua, guarda grasa, que le sirve como comida cuando no hay nada que comer\n- Tiene pestanas bien largas y 2 filas de pestanas, para que no le entre arena a los ojos\n- Puede cerrar su nariz, como si fuera una puertita, para que no le entre arena cuando hay tormenta\n- Tiene las patas anchas, como chanclas, para no hundirse en la arena\n- Puede aguantar 15 dias sin tomar agua, y 1 mes sin comer\n- No suda mucho, para no perder agua\n- Es bien fuerte, puede cargar hasta 200 kilos en su espalda, como si cargara a 3 personas\n\n7. Dato curioso\n- El camello puede tomar agua salada, agua del mar! Y no le pasa nada\n- Su leche es bien buena, la gente del desierto la toma todos los dias\n- Cuando esta enojado, escupe, puaaaj! Escupe comida de su pancita\n- Puede ver bien lejos en el desierto, y se acuerda donde hay agua, aunque haya pasado hace anos\n- Su cuerpo puede aguantar 50 grados de calor, como si estuviera en un horno, y no le pasa nada"
   },
   {
-    id: "14",
-    nombre: "EL DELFÍN",
-    emoji: "🐬",
-    archivo: "14-El-Delfin.png",
-    texto: `EL DELFIN
-
-1. Tamano y cuanto mide
-- Hay chiquitos y grandes
-- El mas chiquito, el delfin de Maui, mide solo 1.20 metros, como un nino
-- El mas grande, la orca que tambien es un delfin, mide hasta 9 metros, como un bus
-- El delfin comun mide de 2 a 3 metros
-- Pesa de 50 a 300 kilos
-- Vive de 25 a 50 anos
-
-2. De que se alimenta?
-Es carnivoro, come cosas del mar:
-- Come peces, calamares, camarones y cangrejos
-- Caza en grupo, se juntan para rodear a los peces, como si jugaran a atraparlos
-- Come hasta 15 kilos de pescado al dia
-- No mastica, traga el pescado entero, con la cabeza primero
-
-3. Donde es su habitat?
-- Vive en todos los oceanos del mundo, en agua salada y tambien en rios
-- Vive en el mar, cerca de la costa y en mar abierto
-- En Peru, hay delfines en el mar de Piura, Tumbes y en la selva hay un delfin rosado, que vive en el rio Amazonas
-- Le gusta el agua calentita y donde hay muchos peces
-
-4. Como es su reproduccion?
-- La mama esta embarazada de 11 a 12 meses, casi un ano
-- Tiene solo 1 bebe por vez, se llama delfincito
-- El bebe nace en el agua, y la mama lo empuja rapidito a la superficie para que respire
-- Toma leche de su mama por 1 ano y medio
-- La mama lo cuida por 3 anos, le ensena a cazar y a jugar
-- El papa no se queda, la mama es la que cuida al bebe
-
-5. Como es su evolucion?
-- Hace millones de anos, el delfin vivia en la tierra, era como un animal con 4 patas, parecido a un lobito
-- Poco a poco, se fue metiendo al agua para buscar comida
-- Sus patas de adelante se convirtieron en aletas, y sus patas de atras desaparecieron
-- Su nariz se fue subiendo hasta arriba de su cabeza, y se convirtio en un huequito para respirar, que se llama espiraculo
-- Por eso ahora es un mamifero, no un pez, aunque vive en el agua
-
-6. Sus caracteristicas
-- Es un mamifero, no un pez, respira aire como nosotros, por eso tiene que salir a la superficie a respirar
-- Tiene un huequito arriba de su cabeza para respirar, cuando sale, bota agua por ahi, como una fuente!
-- Es bien inteligente, es el animal mas inteligente del mar, aprende trucos, se reconoce en el espejo y se llama por su nombre con un silbido
-- Se comunica con silbidos y chasquidos, cada delfin tiene su propio silbido, como su nombre
-- Duerme con un ojo abierto y la mitad de su cerebro despierto, para no ahogarse y para seguir nadando
-- Nada hasta 40 km por hora, y puede saltar hasta 6 metros fuera del agua, como si volara!
-- Es bien jugueton, le gusta jugar con pelotas, saltar con las olas y seguir a los barcos
-
-7. Dato curioso
-- El delfin sonrie siempre, pero no es porque este feliz, es porque su boca tiene esa forma, siempre parece que esta sonriendo!
-- Cuando duerme, no se ahoga, porque su cerebro le dice que tiene que salir a respirar
-- Los delfines se ayudan entre ellos, si uno esta enfermo, los demas lo empujan para que respire
-- El delfin rosado del Amazonas se pone rosado cuando esta emocionado o cuando juega
-- Le encanta que le rasquen la pancita, y si le hablas, te escucha y te responde con silbidos`
+    "id": "14",
+    "nombre": "EL DELFÍN",
+    "emoji": "🐬",
+    "archivo": "14-El-Delfin.png",
+    "texto": "EL DELFIN\n\n1. Tamano y cuanto mide\n- Hay chiquitos y grandes\n- El mas chiquito, el delfin de Maui, mide solo 1.20 metros, como un nino\n- El mas grande, la orca que tambien es un delfin, mide hasta 9 metros, como un bus\n- El delfin comun mide de 2 a 3 metros\n- Pesa de 50 a 300 kilos\n- Vive de 25 a 50 anos\n\n2. De que se alimenta?\nEs carnivoro, come cosas del mar:\n- Come peces, calamares, camarones y cangrejos\n- Caza en grupo, se juntan para rodear a los peces, como si jugaran a atraparlos\n- Come hasta 15 kilos de pescado al dia\n- No mastica, traga el pescado entero, con la cabeza primero\n\n3. Donde es su habitat?\n- Vive en todos los oceanos del mundo, en agua salada y tambien en rios\n- Vive en el mar, cerca de la costa y en mar abierto\n- En Peru, hay delfines en el mar de Piura, Tumbes y en la selva hay un delfin rosado, que vive en el rio Amazonas\n- Le gusta el agua calentita y donde hay muchos peces\n\n4. Como es su reproduccion?\n- La mama esta embarazada de 11 a 12 meses, casi un ano\n- Tiene solo 1 bebe por vez, se llama delfincito\n- El bebe nace en el agua, y la mama lo empuja rapidito a la superficie para que respire\n- Toma leche de su mama por 1 ano y medio\n- La mama lo cuida por 3 anos, le ensena a cazar y a jugar\n- El papa no se queda, la mama es la que cuida al bebe\n\n5. Como es su evolucion?\n- Hace millones de anos, el delfin vivia en la tierra, era como un animal con 4 patas, parecido a un lobito\n- Poco a poco, se fue metiendo al agua para buscar comida\n- Sus patas de adelante se convirtieron en aletas, y sus patas de atras desaparecieron\n- Su nariz se fue subiendo hasta arriba de su cabeza, y se convirtio en un huequito para respirar, que se llama espiraculo\n- Por eso ahora es un mamifero, no un pez, aunque vive en el agua\n\n6. Sus caracteristicas\n- Es un mamifero, no un pez, respira aire como nosotros, por eso tiene que salir a la superficie a respirar\n- Tiene un huequito arriba de su cabeza para respirar, cuando sale, bota agua por ahi, como una fuente!\n- Es bien inteligente, es el animal mas inteligente del mar, aprende trucos, se reconoce en el espejo y se llama por su nombre con un silbido\n- Se comunica con silbidos y chasquidos, cada delfin tiene su propio silbido, como su nombre\n- Duerme con un ojo abierto y la mitad de su cerebro despierto, para no ahogarse y para seguir nadando\n- Nada hasta 40 km por hora, y puede saltar hasta 6 metros fuera del agua, como si volara!\n- Es bien jugueton, le gusta jugar con pelotas, saltar con las olas y seguir a los barcos\n\n7. Dato curioso\n- El delfin sonrie siempre, pero no es porque este feliz, es porque su boca tiene esa forma, siempre parece que esta sonriendo!\n- Cuando duerme, no se ahoga, porque su cerebro le dice que tiene que salir a respirar\n- Los delfines se ayudan entre ellos, si uno esta enfermo, los demas lo empujan para que respire\n- El delfin rosado del Amazonas se pone rosado cuando esta emocionado o cuando juega\n- Le encanta que le rasquen la pancita, y si le hablas, te escucha y te responde con silbidos"
   },
   {
-    id: "15",
-    nombre: "EL ÁGUILA",
-    emoji: "🦅",
-    archivo: "15-El-Aguila.png",
-    texto: `EL AGUILA
-
-1. Tamano y cuanto mide
-- Es una de las aves mas grandes
-- Mide de 70 cm a 1 metro, como un nino chiquito
-- Con sus alas abiertas mide hasta 2.30 metros, como 2 brazos grandes juntos
-- Pesa de 3 a 7 kilos, las hembras son mas grandes que los machos
-- Vive de 20 a 30 anos, en la naturaleza, y en cautiverio hasta 50 anos
-
-2. De que se alimenta?
-Es carnivora, come carne:
-- Come peces, conejos, ratones, serpientes, patos y otros pajaritos
-- El aguila calva come mas pescado, por eso vive cerca de rios y lagos
-- Caza desde el cielo, ve a su presa desde bien lejos y baja volando super rapido
-- Come hasta 1 kilo al dia, y a veces guarda comida para despues
-
-3. Donde es su habitat?
-- Vive en todo el mundo, menos en la Antartida
-- Vive en montañas, bosques, desiertos y cerca del mar y rios
-- En Peru, hay aguila arpia en la selva, que es la mas fuerte del mundo, y aguila mora en los Andes
-- Le gusta el lugar alto, con arboles grandes y rocas, para hacer su nido y ver todo desde arriba
-
-4. Como es su reproduccion?
-- La mama pone 1 o 2 huevitos
-- Papa y mama se turnan para cuidar el huevo, lo calientan por 35 a 45 dias
-- El bebe nace con plumitas blancas y con los ojos cerrados
-- Papa y mama le traen comida en su pico, pedacitos de carne
-- A los 3 meses, el bebe ya puede volar
-- El aguila busca a su pareja para toda la vida, siempre vuelve al mismo nido cada ano
-
-5. Como es su evolucion?
-- Hace millones de anos, el aguila era un pajaro mas chiquito
-- Con el tiempo, sus alas se hicieron mas grandes y fuertes, para volar bien alto y lejos
-- Sus garras se hicieron mas filosas y fuertes, para agarrar a su presa
-- Su pico se hizo curvo y fuerte, para romper la carne
-- Por eso ahora es la mejor cazadora del cielo
-
-6. Sus caracteristicas
-- Tiene la vista mas buena de todos los animales, ve 8 veces mejor que nosotros, puede ver un conejo a 3 km de distancia
-- Tiene garras bien fuertes, que se llaman garras, con las que agarra a su presa y no la suelta
-- Tiene un pico curvo y filoso, como un gancho
-- Puede volar hasta 160 km por hora cuando baja a cazar, mas rapido que un carro!
-- Puede volar bien alto, hasta 3,000 metros, donde casi no hay aire
-- Su nido es bien grande, mide hasta 2 metros, y lo hace con ramas, y lo usa por muchos anos
-- Es bien valiente, no le tiene miedo a nada
-
-7. Dato curioso
-- El aguila es el simbolo de Estados Unidos y de muchos paises, porque significa fuerza y libertad
-- Cuando el aguila se hace viejita, su pico y sus garras se ponen viejas, y ella misma se los quita contra una roca, y le salen nuevos, como si volviera a nacer! Por eso la gente dice que el aguila se renueva
-- El aguila no le tiene miedo a la tormenta, cuando hay tormenta, vuela por encima de las nubes, para estar tranquila
-- La mama aguila ensena a volar a su bebe empujandolo del nido, pero siempre lo esta cuidando abajo!
-- Puede ver de dia y de noche, pero de dia ve mejor`
+    "id": "15",
+    "nombre": "EL ÁGUILA",
+    "emoji": "🦅",
+    "archivo": "15-El-Aguila.png",
+    "texto": "EL AGUILA\n\n1. Tamano y cuanto mide\n- Es una de las aves mas grandes\n- Mide de 70 cm a 1 metro, como un nino chiquito\n- Con sus alas abiertas mide hasta 2.30 metros, como 2 brazos grandes juntos\n- Pesa de 3 a 7 kilos, las hembras son mas grandes que los machos\n- Vive de 20 a 30 anos, en la naturaleza, y en cautiverio hasta 50 anos\n\n2. De que se alimenta?\nEs carnivora, come carne:\n- Come peces, conejos, ratones, serpientes, patos y otros pajaritos\n- El aguila calva come mas pescado, por eso vive cerca de rios y lagos\n- Caza desde el cielo, ve a su presa desde bien lejos y baja volando super rapido\n- Come hasta 1 kilo al dia, y a veces guarda comida para despues\n\n3. Donde es su habitat?\n- Vive en todo el mundo, menos en la Antartida\n- Vive en montañas, bosques, desiertos y cerca del mar y rios\n- En Peru, hay aguila arpia en la selva, que es la mas fuerte del mundo, y aguila mora en los Andes\n- Le gusta el lugar alto, con arboles grandes y rocas, para hacer su nido y ver todo desde arriba\n\n4. Como es su reproduccion?\n- La mama pone 1 o 2 huevitos\n- Papa y mama se turnan para cuidar el huevo, lo calientan por 35 a 45 dias\n- El bebe nace con plumitas blancas y con los ojos cerrados\n- Papa y mama le traen comida en su pico, pedacitos de carne\n- A los 3 meses, el bebe ya puede volar\n- El aguila busca a su pareja para toda la vida, siempre vuelve al mismo nido cada ano\n\n5. Como es su evolucion?\n- Hace millones de anos, el aguila era un pajaro mas chiquito\n- Con el tiempo, sus alas se hicieron mas grandes y fuertes, para volar bien alto y lejos\n- Sus garras se hicieron mas filosas y fuertes, para agarrar a su presa\n- Su pico se hizo curvo y fuerte, para romper la carne\n- Por eso ahora es la mejor cazadora del cielo\n\n6. Sus caracteristicas\n- Tiene la vista mas buena de todos los animales, ve 8 veces mejor que nosotros, puede ver un conejo a 3 km de distancia\n- Tiene garras bien fuertes, que se llaman garras, con las que agarra a su presa y no la suelta\n- Tiene un pico curvo y filoso, como un gancho\n- Puede volar hasta 160 km por hora cuando baja a cazar, mas rapido que un carro!\n- Puede volar bien alto, hasta 3,000 metros, donde casi no hay aire\n- Su nido es bien grande, mide hasta 2 metros, y lo hace con ramas, y lo usa por muchos anos\n- Es bien valiente, no le tiene miedo a nada\n\n7. Dato curioso\n- El aguila es el simbolo de Estados Unidos y de muchos paises, porque significa fuerza y libertad\n- Cuando el aguila se hace viejita, su pico y sus garras se ponen viejas, y ella misma se los quita contra una roca, y le salen nuevos, como si volviera a nacer! Por eso la gente dice que el aguila se renueva\n- El aguila no le tiene miedo a la tormenta, cuando hay tormenta, vuela por encima de las nubes, para estar tranquila\n- La mama aguila ensena a volar a su bebe empujandolo del nido, pero siempre lo esta cuidando abajo!\n- Puede ver de dia y de noche, pero de dia ve mejor"
   }
 ];
 
-function construirQRCanvas(texto, tamanoPx = 960, margenPx = 60) {
-  const qr = qrcode(0, "L");
+/* ===================== ROUTER: con ?id=XX muestra la ficha, sin parámetro el generador ===================== */
+const idParam = new URLSearchParams(location.search).get("id");
+
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/* ---------- Ficha del animal ---------- */
+function textoAHtml(texto) {
+  const lineas = texto.split("\n").slice(1);
+  let html = "", abierta = false, lista = false;
+  const cerrarLista = () => { if (lista) { html += "</ul>"; lista = false; } };
+  const cerrarSeccion = () => { cerrarLista(); if (abierta) { html += "</section>"; abierta = false; } };
+  for (const cruda of lineas) {
+    const l = cruda.trim();
+    if (!l) { cerrarLista(); continue; }
+    if (/^\d+\.\s/.test(l)) {
+      cerrarSeccion();
+      html += "<section><h2>" + esc(l) + "</h2>";
+      abierta = true;
+    } else if (l.startsWith("- ")) {
+      if (!abierta) { html += "<section>"; abierta = true; }
+      if (!lista) { html += "<ul>"; lista = true; }
+      html += "<li>" + esc(l.slice(2)) + "</li>";
+    } else {
+      if (!abierta) { html += "<section>"; abierta = true; }
+      cerrarLista();
+      html += "<p>" + esc(l) + "</p>";
+    }
+  }
+  cerrarSeccion();
+  return html;
+}
+
+function mostrarFicha(idCrudo) {
+  document.getElementById("vistaGenerador").style.display = "none";
+  document.getElementById("vistaAnimal").style.display = "block";
+  const id = idCrudo.padStart(2, "0");
+  const i = ANIMALES.findIndex(a => a.id === id);
+  if (i === -1) {
+    document.getElementById("fichaContenido").innerHTML =
+      '<p class="error">No se encontró el animal.<br><br><a href="./">Volver al inicio</a></p>';
+    return;
+  }
+  const a = ANIMALES[i];
+  document.title = a.nombre;
+  document.getElementById("fichaCabecera").innerHTML =
+    '<span class="emoji">' + a.emoji + "</span><h1>" + esc(a.nombre) + "</h1>";
+  document.getElementById("fichaContenido").innerHTML = textoAHtml(a.texto);
+  const prev = ANIMALES[i - 1], sig = ANIMALES[i + 1];
+  document.getElementById("fichaNav").innerHTML =
+    (prev ? '<a href="?id=' + prev.id + '">← ' + prev.emoji + "</a>" : '<a class="vacio">.</a>') +
+    '<a href="./">Inicio</a>' +
+    (sig ? '<a href="?id=' + sig.id + '">' + sig.emoji + " →</a>" : '<a class="vacio">.</a>');
+}
+
+/* ---------- Generador de QR ---------- */
+const canvasCache = {};
+
+function baseNormalizada() {
+  let b = document.getElementById("baseUrl").value.trim();
+  if (!b) return "";
+  if (!/^https?:\/\//i.test(b)) b = "https://" + b;
+  b = b.replace(/[?#].*$/, "").replace(/index\.html$/i, "");
+  return b.replace(/\/?$/, "/");
+}
+
+function urlAnimal(id) {
+  return baseNormalizada() + "?id=" + id;
+}
+
+function construirQRCanvas(texto, escala = 20) {
+  const qr = qrcode(0, "M");
   qr.addData(texto, "Byte");
   qr.make();
-
-  const total = tamanoPx + margenPx * 2;
+  const n = qr.getModuleCount();
+  const margen = 4;
+  const total = (n + margen * 2) * escala;
   const canvas = document.createElement("canvas");
   canvas.width = total;
   canvas.height = total;
-
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, total, total);
-
-  const count = qr.getModuleCount();
-  const cellSize = tamanoPx / count;
-
   ctx.fillStyle = "#000000";
-  for (let row = 0; row < count; row++) {
-    for (let col = 0; col < count; col++) {
-      if (qr.isDark(row, col)) {
-        const x = Math.floor(margenPx + col * cellSize);
-        const y = Math.floor(margenPx + row * cellSize);
-        const w = Math.ceil(cellSize);
-        const h = Math.ceil(cellSize);
-        ctx.fillRect(x, y, w, h);
-      }
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (qr.isDark(r, c)) ctx.fillRect((c + margen) * escala, (r + margen) * escala, escala, escala);
     }
   }
   return canvas;
 }
 
-const canvasCache = {};
-
 function renderizarTarjetas() {
   const grid = document.getElementById("gridAnimales");
+  const aviso = document.getElementById("aviso");
   grid.innerHTML = "";
 
-  animales.forEach((animal) => {
+  if (!baseNormalizada()) {
+    aviso.style.display = "block";
+    aviso.textContent = "Escribe arriba la dirección de tu GitHub Pages y pulsa «Actualizar QR». Sin esa dirección los QR no pueden funcionar.";
+    return;
+  }
+  if (/^https?:\/\/(localhost|127\.|192\.168\.)/i.test(baseNormalizada())) {
+    aviso.style.display = "block";
+    aviso.textContent = "Esa dirección es local: los QR solo funcionarían en tu propia red. Usa la dirección de GitHub Pages.";
+  } else {
+    aviso.style.display = "none";
+  }
+
+  ANIMALES.forEach((animal) => {
+    const url = urlAnimal(animal.id);
     const card = document.createElement("div");
     card.className = "card";
     card.dataset.nombre = animal.nombre.toLowerCase();
-
     card.innerHTML = `
       <span class="badge">Animal #${animal.id}</span>
       <h2>${animal.emoji} ${animal.nombre}</h2>
       <div class="qr-wrapper" id="qr-box-${animal.id}"></div>
-      <div class="char-count">${animal.texto.length} caracteres • Lectura sin internet</div>
+      <div class="url"><a href="${url}" target="_blank" rel="noopener">${url}</a></div>
       <button class="btn btn-download" onclick="descargarQR('${animal.id}', '${animal.archivo}')">⬇️ Descargar QR (PNG)</button>
-      <button class="btn btn-text" onclick="toggleTexto('${animal.id}')">📄 Ver texto del QR</button>
-      <div class="preview-text" id="texto-${animal.id}">${animal.texto}</div>
     `;
-
     grid.appendChild(card);
-
-    const canvasAlta = construirQRCanvas(animal.texto, 960, 60);
-    canvasCache[animal.id] = canvasAlta;
-
-    const canvasVista = document.createElement("canvas");
-    canvasVista.width = 220;
-    canvasVista.height = 220;
-    const ctxVista = canvasVista.getContext("2d");
-    ctxVista.drawImage(canvasAlta, 0, 0, 220, 220);
-
-    document.getElementById(`qr-box-${animal.id}`).appendChild(canvasVista);
+    const canvas = construirQRCanvas(url);
+    canvasCache[animal.id] = canvas;
+    document.getElementById(`qr-box-${animal.id}`).appendChild(canvas);
   });
 }
 
 function descargarQR(id, nombreArchivo) {
-  const canvasFinal = canvasCache[id] || construirQRCanvas(animales.find(a => a.id === id).texto, 960, 60);
   const enlace = document.createElement("a");
   enlace.download = nombreArchivo;
-  enlace.href = canvasFinal.toDataURL("image/png");
+  enlace.href = canvasCache[id].toDataURL("image/png");
   document.body.appendChild(enlace);
   enlace.click();
   document.body.removeChild(enlace);
 }
 
 async function descargarTodosZIP() {
+  if (!baseNormalizada()) { alert("Primero escribe la dirección de tu GitHub Pages."); return; }
   const btn = document.getElementById("btnZip");
-  const textoOriginal = btn.textContent;
+  const original = btn.textContent;
   btn.textContent = "⏳ Preparando archivo ZIP...";
   btn.disabled = true;
-
   try {
     const zip = new JSZip();
     const carpeta = zip.folder("15-QR-Animales");
-
-    for (const animal of animales) {
-      const canvasFinal = canvasCache[animal.id] || construirQRCanvas(animal.texto, 960, 60);
-      const dataUrl = canvasFinal.toDataURL("image/png");
-      const base64Data = dataUrl.split(",")[1];
-      carpeta.file(animal.archivo, base64Data, { base64: true });
+    for (const animal of ANIMALES) {
+      const canvas = canvasCache[animal.id] || construirQRCanvas(urlAnimal(animal.id));
+      carpeta.file(animal.archivo, canvas.toDataURL("image/png").split(",")[1], { base64: true });
     }
-
     const blob = await zip.generateAsync({ type: "blob" });
     const enlace = document.createElement("a");
     enlace.href = URL.createObjectURL(blob);
@@ -1106,25 +366,30 @@ async function descargarTodosZIP() {
     document.body.removeChild(enlace);
     URL.revokeObjectURL(enlace.href);
   } finally {
-    btn.textContent = textoOriginal;
+    btn.textContent = original;
     btn.disabled = false;
   }
 }
 
-function toggleTexto(id) {
-  const el = document.getElementById(`texto-${id}`);
-  el.classList.toggle("open");
-}
-
 function filtrarAnimales() {
-  const filtro = document.getElementById("buscador").value.toLowerCase().trim();
-  document.querySelectorAll(".card").forEach((card) => {
-    const coincide = card.dataset.nombre.includes(filtro);
-    card.style.display = coincide ? "flex" : "none";
+  const f = document.getElementById("buscador").value.toLowerCase().trim();
+  document.querySelectorAll(".card").forEach((c) => {
+    c.style.display = c.dataset.nombre.includes(f) ? "flex" : "none";
   });
 }
 
-window.addEventListener("DOMContentLoaded", renderizarTarjetas);
+/* ---------- Arranque ---------- */
+window.addEventListener("DOMContentLoaded", () => {
+  if (idParam !== null) {
+    mostrarFicha(idParam);
+    return;
+  }
+  // Si ya está publicado en GitHub Pages, detecta la dirección solo
+  if (/^https?:/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)) {
+    document.getElementById("baseUrl").value = location.href.replace(/[?#].*$/, "").replace(/index\.html$/i, "");
+  }
+  renderizarTarjetas();
+});
 </script>
 </body>
 </html>
